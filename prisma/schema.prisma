@@ -36,6 +36,7 @@ model AppUser {
 
   isDirectoryAdmin Boolean @default(false)
   isAppAdmin       Boolean @default(false)
+  isOseAdmin       Boolean @default(false)
 
   firstSignedInAt DateTime @default(now())
   lastSignedInAt  DateTime @default(now())
@@ -43,6 +44,7 @@ model AppUser {
 
   @@index([lastSignedInAt])
   @@index([isAppAdmin, lastSignedInAt])
+  @@index([isOseAdmin, lastSignedInAt])
 }
 
 model Club {

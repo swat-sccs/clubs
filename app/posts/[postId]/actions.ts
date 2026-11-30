@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/authorization";
+import { requireFullAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 
 export async function takeDownPost(formData: FormData) {
-  const session = await requireAdmin("/feed");
+  const session = await requireFullAdmin("/feed");
   const postId = String(formData.get("postId") ?? "");
   if (!postId || postId.length > 64) redirect("/feed");
 

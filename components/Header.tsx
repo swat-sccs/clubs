@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { signOutFromMenu } from "@/app/actions/auth";
+import { OSE_ADMIN_PATHS } from "@/lib/admin-access";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -34,13 +35,19 @@ function linkIsActive(pathname: string, href: string) {
 const Header = ({
   userName,
   isAdmin,
+  isOseAdmin,
 }: {
   userName: string | null;
   isAdmin: boolean;
+  isOseAdmin: boolean;
 }) => {
   const pathname = usePathname();
   const isAdminSection = pathname.startsWith("/admin");
-  const activeNavLinks = isAdminSection ? adminLinks : navLinks;
+  const activeNavLinks = isAdminSection
+    ? adminLinks.filter(
+        ({ href }) => isAdmin || (isOseAdmin && OSE_ADMIN_PATHS.has(href)),
+      )
+    : navLinks;
   const [menuOpen, setMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDetailsElement>(null);
 
@@ -146,7 +153,7 @@ const Header = ({
                 >
                   Add a club
                 </Link>
-                {isAdmin && !isAdminSection && (
+                {(isAdmin || isOseAdmin) && !isAdminSection && (
                   <Link
                     href="/admin"
                     onClick={closeAccountMenu}
@@ -265,7 +272,7 @@ const Header = ({
             >
               {userName ? "Add a club" : "Login"}
             </Link>
-            {userName && isAdmin && !isAdminSection && (
+            {userName && (isAdmin || isOseAdmin) && !isAdminSection && (
               <Link
                 href="/admin"
                 className="border-b border-border py-3.5 text-lg font-medium text-foreground/70"

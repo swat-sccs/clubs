@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/authorization";
+import { requireFullAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 
 export type AdminAccessState = {
@@ -17,19 +17,19 @@ function targetLabel(user: {
   return user.name ?? user.username ?? user.email ?? "SCCS user";
 }
 
-export async function updateAppAdminAccess(
+export async function updateAdminRole(
   _previous: AdminAccessState,
   formData: FormData,
 ): Promise<AdminAccessState> {
-  const session = await requireAdmin("/admin/users");
+  const session = await requireFullAdmin("/admin/users");
   const userId = String(formData.get("userId") ?? "");
-  const requestedAccess = String(formData.get("isAppAdmin") ?? "");
+  const requestedRole = String(formData.get("role") ?? "");
   if (
     !userId ||
     userId.length > 128 ||
-    (requestedAccess !== "true" && requestedAccess !== "false")
+    !["user", "ose-admin", "admin"].includes(requestedRole)
   ) {
-    return { error: "Invalid administrator access update.", message: null };
+    return { error: "Invalid administrator role update.", message: null };
   }
   if (userId === session.user.id) {
     return {
@@ -38,7 +38,8 @@ export async function updateAppAdminAccess(
     };
   }
 
-  const isAppAdmin = requestedAccess === "true";
+  const isAppAdmin = requestedRole === "admin";
+  const isOseAdmin = requestedRole === "ose-admin";
   const result = await prisma.$transaction(async (tx) => {
     const user = await tx.appUser.findUnique({
       where: { id: userId },
@@ -49,36 +50,51 @@ export async function updateAppAdminAccess(
         email: true,
         isAppAdmin: true,
         isDirectoryAdmin: true,
+        isOseAdmin: true,
       },
     });
     if (!user) return null;
-    if (user.isAppAdmin === isAppAdmin) {
+    if (user.isDirectoryAdmin && requestedRole !== "admin") {
+      return { user, changed: false, error: "This Admin role is managed by the SCCS group." };
+    }
+    if (user.isAppAdmin === isAppAdmin && user.isOseAdmin === isOseAdmin) {
       return { user, changed: false };
     }
 
     await tx.appUser.update({
       where: { id: user.id },
-      data: { isAppAdmin },
+      data: { isAppAdmin, isOseAdmin },
     });
     const label = targetLabel(user);
+    const previousRole = user.isAppAdmin
+      ? "Admin"
+      : user.isOseAdmin
+        ? "OSE Admin"
+        : "user";
+    const nextRole = isAppAdmin ? "Admin" : isOseAdmin ? "OSE Admin" : "user";
     await tx.clubAuditLog.create({
       data: {
         clubName: "Application administration",
-        action: isAppAdmin ? "ADMIN_ACCESS_GRANTED" : "ADMIN_ACCESS_REVOKED",
+        action: isAppAdmin
+          ? "ADMIN_ACCESS_GRANTED"
+          : isOseAdmin
+            ? "OSE_ADMIN_ACCESS_GRANTED"
+            : user.isOseAdmin
+              ? "OSE_ADMIN_ACCESS_REVOKED"
+              : "ADMIN_ACCESS_REVOKED",
         actorId: session.user.id,
         actor: session.user.name ?? session.user.email,
         actorEmail: session.user.email,
-        summary: isAppAdmin
-          ? `Granted application administrator access to ${label}.`
-          : `Revoked application administrator access from ${label}.`,
+        summary: `Changed ${label}'s role from ${previousRole} to ${nextRole}.`,
       },
     });
-    return { user, changed: true };
+    return { user, changed: true, error: null };
   });
 
   if (!result) {
     return { error: "That user no longer exists.", message: null };
   }
+  if (result.error) return { error: result.error, message: null };
 
   revalidatePath("/admin");
   revalidatePath("/admin/users");
@@ -87,17 +103,11 @@ export async function updateAppAdminAccess(
   if (!result.changed) {
     return {
       error: null,
-      message: isAppAdmin
-        ? `${label} already has an application-admin grant.`
-        : `${label} does not have an application-admin grant.`,
+      message: `${label} already has that role.`,
     };
   }
   return {
     error: null,
-    message: isAppAdmin
-      ? `${label} can now access administration.`
-      : result.user.isDirectoryAdmin
-        ? `${label}'s app grant was removed; their SCCS group still provides administrator access.`
-        : `${label}'s administrator access was removed.`,
+    message: `${label}'s role is now ${isAppAdmin ? "Admin" : isOseAdmin ? "OSE Admin" : "User"}.`,
   };
 }

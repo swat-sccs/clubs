@@ -72,6 +72,7 @@ export default async function RootLayout({
         <Header
           userName={session?.user?.name ?? session?.user?.email ?? null}
           isAdmin={session?.user?.isAdmin ?? false}
+          isOseAdmin={session?.user?.isOseAdmin ?? false}
         />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />
