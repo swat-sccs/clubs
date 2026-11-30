@@ -15,8 +15,6 @@ import {
   sortSearchIndexByName,
   type Club,
   type ClubSize,
-  type MembershipProcess,
-  type RecruitingCycle,
 } from "@/lib/clubs";
 import { TAGS, type Tag } from "@/lib/tags";
 import {
@@ -47,11 +45,6 @@ function searchFromParams(params: URLSearchParams): string {
   return params.get("q") ?? params.get("search") ?? "";
 }
 
-function acceptingFromParams(params: URLSearchParams): boolean {
-  const raw = params.get("accepting");
-  return raw === "1" || raw === "true" || raw === "yes";
-}
-
 function sortedJoin(values: Iterable<string>): string {
   return [...values].sort().join("\0");
 }
@@ -59,29 +52,25 @@ function sortedJoin(values: Iterable<string>): string {
 function explorerStateKey(
   searchQuery: string,
   tags: ReadonlySet<string>,
-  accepting: boolean
 ): string {
-  return [searchQuery.trim(), sortedJoin(tags), accepting ? "1" : "0"].join("|");
+  return [searchQuery.trim(), sortedJoin(tags)].join("|");
 }
 
 function explorerParamsKey(params: URLSearchParams): string {
   return explorerStateKey(
     searchFromParams(params),
-    tagsFromParams(params),
-    acceptingFromParams(params)
+    tagsFromParams(params)
   );
 }
 
 function buildExplorerParams(
   searchQuery: string,
   tags: ReadonlySet<Tag>,
-  accepting: boolean
 ): URLSearchParams {
   const params = new URLSearchParams();
   const query = searchQuery.trim();
   if (query) params.set("q", query);
   for (const tag of tags) params.append("tags", tag);
-  if (accepting) params.set("accepting", "1");
   return params;
 }
 
@@ -132,14 +121,6 @@ function ClubsExplorerContent({
   const [selectedSizes, setSelectedSizes] = useState<Set<ClubSize>>(
     new Set()
   );
-  const [selectedMembershipProcesses, setSelectedMembershipProcesses] =
-    useState<Set<MembershipProcess>>(new Set());
-  const [selectedRecruitingCycles, setSelectedRecruitingCycles] = useState<
-    Set<RecruitingCycle>
-  >(new Set());
-  const [acceptingMembersOnly, setAcceptingMembersOnly] = useState(() =>
-    acceptingFromParams(searchParams)
-  );
   const [ordering, setOrdering] = useState<ClubOrdering>("default");
   const [bookmarkedClubs, setBookmarkedClubs] = useState<Set<string>>(
     new Set()
@@ -167,10 +148,9 @@ function ClubsExplorerContent({
 
   function writeExplorerParams(
     nextSearch: string,
-    nextTags: Set<Tag>,
-    nextAccepting: boolean
+    nextTags: Set<Tag>
   ) {
-    const params = buildExplorerParams(nextSearch, nextTags, nextAccepting);
+    const params = buildExplorerParams(nextSearch, nextTags);
     const query = params.toString();
     const href = query ? `${pathname}?${query}` : pathname;
     if (
@@ -186,7 +166,6 @@ function ClubsExplorerContent({
     // Homepage tag links and back/forward update the query while mounted.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedTags(tagsFromParams(searchParams));
-    setAcceptingMembersOnly(acceptingFromParams(searchParams));
     setSearchQuery(searchFromParams(searchParams));
   }, [searchParams]);
 
@@ -224,17 +203,6 @@ function ClubsExplorerContent({
       if (query.length > 0 && !searchText.includes(query)) continue;
       if (!requiredTags.every((tag) => tagSet.has(tag))) continue;
       if (selectedSizes.size > 0 && !selectedSizes.has(club.size)) continue;
-      if (
-        selectedMembershipProcesses.size > 0 &&
-        !selectedMembershipProcesses.has(club.membershipProcess)
-      )
-        continue;
-      if (
-        selectedRecruitingCycles.size > 0 &&
-        !selectedRecruitingCycles.has(club.recruitingCycle)
-      )
-        continue;
-      if (acceptingMembersOnly && !club.isAcceptingMembers) continue;
       matches.push(club);
     }
 
@@ -254,9 +222,6 @@ function ClubsExplorerContent({
     searchQuery,
     selectedTags,
     selectedSizes,
-    selectedMembershipProcesses,
-    selectedRecruitingCycles,
-    acceptingMembersOnly,
     ordering,
     bookmarkedClubs,
     searchIndex,
@@ -270,52 +235,22 @@ function ClubsExplorerContent({
         kind: "size" as const,
         value: value as string,
       })),
-      ...Array.from(selectedMembershipProcesses, (value) => ({
-        kind: "membershipProcess" as const,
-        value: value as string,
-      })),
-      ...Array.from(selectedRecruitingCycles, (value) => ({
-        kind: "recruitingCycle" as const,
-        value: value as string,
-      })),
-      ...(acceptingMembersOnly
-        ? [{ kind: "accepting" as const, value: "Is Accepting Members" }]
-        : []),
     ],
     [
       selectedTags,
       selectedSizes,
-      selectedMembershipProcesses,
-      selectedRecruitingCycles,
-      acceptingMembersOnly,
     ]
   );
 
-  type FilterKind =
-    | "tag"
-    | "size"
-    | "membershipProcess"
-    | "recruitingCycle"
-    | "accepting";
+  type FilterKind = "tag" | "size";
 
   function removeFilter(kind: FilterKind, value: string) {
     if (kind === "tag") {
       const next = toggleInSet(selectedTags, value as Tag);
       setSelectedTags(next);
-      writeExplorerParams(searchQuery, next, acceptingMembersOnly);
+      writeExplorerParams(searchQuery, next);
     } else if (kind === "size") {
       setSelectedSizes((prev) => toggleInSet(prev, value as ClubSize));
-    } else if (kind === "membershipProcess") {
-      setSelectedMembershipProcesses((prev) =>
-        toggleInSet(prev, value as MembershipProcess)
-      );
-    } else if (kind === "recruitingCycle") {
-      setSelectedRecruitingCycles((prev) =>
-        toggleInSet(prev, value as RecruitingCycle)
-      );
-    } else {
-      setAcceptingMembersOnly(false);
-      writeExplorerParams(searchQuery, selectedTags, false);
     }
   }
 
@@ -323,10 +258,7 @@ function ClubsExplorerContent({
     const emptyTags = new Set<Tag>();
     setSelectedTags(emptyTags);
     setSelectedSizes(new Set());
-    setSelectedMembershipProcesses(new Set());
-    setSelectedRecruitingCycles(new Set());
-    setAcceptingMembersOnly(false);
-    writeExplorerParams(searchQuery, emptyTags, false);
+    writeExplorerParams(searchQuery, emptyTags);
   }
 
   const filterProps = {
@@ -334,40 +266,24 @@ function ClubsExplorerContent({
     searchQuery,
     onSearchChange: (value: string) => {
       setSearchQuery(value);
-      writeExplorerParams(value, selectedTags, acceptingMembersOnly);
+      writeExplorerParams(value, selectedTags);
     },
     selectedTags,
     onToggleTag: (tag: string) => {
       const next = toggleInSet(selectedTags, tag as Tag);
       setSelectedTags(next);
-      writeExplorerParams(searchQuery, next, acceptingMembersOnly);
+      writeExplorerParams(searchQuery, next);
     },
     onClearTags: () => {
       const next = new Set<Tag>();
       setSelectedTags(next);
-      writeExplorerParams(searchQuery, next, acceptingMembersOnly);
+      writeExplorerParams(searchQuery, next);
     },
     ordering,
     onOrderingChange: setOrdering,
     selectedSizes,
     onToggleSize: (size: string) =>
       setSelectedSizes((prev) => toggleInSet(prev, size as ClubSize)),
-    selectedMembershipProcesses,
-    onToggleMembershipProcess: (process: string) =>
-      setSelectedMembershipProcesses((prev) =>
-        toggleInSet(prev, process as MembershipProcess)
-      ),
-    acceptingMembersOnly,
-    onToggleAcceptingMembers: () => {
-      const next = !acceptingMembersOnly;
-      setAcceptingMembersOnly(next);
-      writeExplorerParams(searchQuery, selectedTags, next);
-    },
-    selectedRecruitingCycles,
-    onToggleRecruitingCycle: (cycle: string) =>
-      setSelectedRecruitingCycles((prev) =>
-        toggleInSet(prev, cycle as RecruitingCycle)
-      ),
   };
 
   return (
@@ -410,7 +326,7 @@ function ClubsExplorerContent({
               onChange={(event) => {
                 const value = event.target.value;
                 setSearchQuery(value);
-                writeExplorerParams(value, selectedTags, acceptingMembersOnly);
+                writeExplorerParams(value, selectedTags);
               }}
             />
             <InputGroupAddon align="inline-end">
@@ -451,8 +367,7 @@ function ClubsExplorerContent({
                   </Dialog.Close>
                 </div>
                 <Dialog.Description className="sr-only">
-                  Filter clubs by tags, size, membership process,
-                  and recruiting cycle.
+                  Filter clubs by tags and size.
                 </Dialog.Description>
                 <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
                   <Navbar {...filterProps} />

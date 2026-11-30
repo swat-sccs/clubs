@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import {
   AtSign,
   CalendarDays,
-  CheckCircle2,
   Clock,
   ExternalLink,
   Flag,
@@ -13,7 +12,6 @@ import {
   Pencil,
   ShieldCheck,
   Users,
-  XCircle,
 } from "lucide-react";
 import ClubAvatar from "@/components/ClubAvatar";
 import ClubLogoUpload from "@/components/ClubLogoUpload";
@@ -246,36 +244,6 @@ export default async function ClubPage(props: PageProps<"/clubs/[slug]">) {
           <dd className="mt-1 flex items-center gap-1.5 text-foreground">
             <Users className="size-4 text-muted-foreground" />
             {club.size}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-            Membership
-          </dt>
-          <dd className="mt-1 text-foreground">{club.membershipProcess}</dd>
-        </div>
-        <div>
-          <dt className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-            Recruiting
-          </dt>
-          <dd className="mt-1 text-foreground">{club.recruitingCycle}</dd>
-        </div>
-        <div>
-          <dt className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-            Status
-          </dt>
-          <dd className="mt-1">
-            {club.isAcceptingMembers ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-green-600/10 px-2.5 py-0.5 text-sm font-medium text-green-700">
-                <CheckCircle2 className="size-4" />
-                Taking members
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600/8 px-2.5 py-0.5 text-sm font-medium text-red-700/80">
-                <XCircle className="size-4" />
-                Not taking members
-              </span>
-            )}
           </dd>
         </div>
       </dl>

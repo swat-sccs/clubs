@@ -7,10 +7,7 @@
       "Social",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Alpha Omega",
@@ -19,10 +16,7 @@
       "Religious/Spiritual",
       "Community Service"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": false,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "American Lung Cancer Screening Initiative",
@@ -32,10 +26,7 @@
       "Community Service",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "American Society of Civil Engineers (ASCE)",
@@ -44,10 +35,7 @@
       "Engineering",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Amos J. Peaslee Debate Society",
@@ -56,10 +44,7 @@
       "Public speaking",
       "Competitive"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application & Interview Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "20 to 50 members"
   },
   {
     "name": "ANALOG",
@@ -68,10 +53,7 @@
       "Arts",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Anime Club",
@@ -80,10 +62,7 @@
       "Special Interest",
       "Social"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Archery Club",
@@ -92,10 +71,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "ASL Club",
@@ -105,10 +81,7 @@
       "Advocacy",
       "Cultural"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Badminton",
@@ -117,10 +90,7 @@
       "Club Sports",
       "Competitive"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "20 to 50 members"
   },
   {
     "name": "Biomedical Engineering Society",
@@ -130,10 +100,7 @@
       "Science",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Bird Club",
@@ -142,10 +109,7 @@
       "Outdoors",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Bowling Club",
@@ -154,10 +118,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Boxing Club",
@@ -166,10 +127,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Boy Meets Tractor",
@@ -178,10 +136,7 @@
       "Comedy",
       "Performing Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "CASA",
@@ -191,10 +146,7 @@
       "Social",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Chess Club",
@@ -203,10 +155,7 @@
       "Competitive",
       "Special Interest"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "C4",
@@ -216,10 +165,7 @@
       "Civic engagement",
       "Environmental"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Cinema Club",
@@ -228,10 +174,7 @@
       "Arts",
       "Media"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Co-Ed Club Volleyball",
@@ -240,10 +183,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "College Democrats",
@@ -253,10 +193,7 @@
       "Civic engagement",
       "Advocacy"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "COLORS",
@@ -266,10 +203,7 @@
       "Cultural",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Drama Board",
@@ -278,10 +212,7 @@
       "Performing Arts",
       "Student Governance"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": false,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "East Asian Calligraphy",
@@ -290,10 +221,7 @@
       "Arts",
       "Cultural"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Ember Dance Company (EDC)",
@@ -302,10 +230,7 @@
       "Dance",
       "Performing Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Engineers Without Borders",
@@ -315,10 +240,7 @@
       "Community Service",
       "Global affairs"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "ENLACE",
@@ -328,10 +250,7 @@
       "Civic engagement",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Ethiopian Eritrean Student Association (EESA)",
@@ -339,10 +258,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "FLI Council",
@@ -352,10 +268,7 @@
       "Advocacy",
       "Student Governance"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": false,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "G7 Jazz Club",
@@ -364,10 +277,7 @@
       "Music",
       "Performing Arts"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "Gender Minorities in Mathematics and Statistics (GeMs)",
@@ -377,10 +287,7 @@
       "Science",
       "Special Interest"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Girls Into VC at Swarthmore",
@@ -390,10 +297,7 @@
       "Business",
       "Pre-professional"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application & Interview Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "Good Food Project",
@@ -403,10 +307,7 @@
       "Food",
       "Community Service"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Grapevine",
@@ -416,10 +317,7 @@
       "Performing Arts",
       "LGBTQ+"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Golf Club",
@@ -428,10 +326,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "HAN",
@@ -441,10 +336,7 @@
       "Social",
       "Food"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Herbivores",
@@ -454,10 +346,7 @@
       "Health",
       "Environmental"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "i20",
@@ -467,10 +356,7 @@
       "Social",
       "Cultural"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Jewish Voice for Peace (JVP)",
@@ -480,10 +366,7 @@
       "Politics",
       "Religious/Spiritual"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Kapatiran: Filipino Student Association",
@@ -491,10 +374,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Kehilah",
@@ -503,10 +383,7 @@
       "Religious/Spiritual",
       "Cultural"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Kitao",
@@ -515,10 +392,7 @@
       "Arts",
       "Special Interest"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Kizuna",
@@ -527,10 +401,7 @@
       "Cultural",
       "Food"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "LaunchDeck",
@@ -540,10 +411,7 @@
       "Business",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application & Interview Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Little Dragons",
@@ -552,10 +420,7 @@
       "Cultural",
       "Community Service"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Middle Eastern and North African Student Association (MENA)",
@@ -564,10 +429,7 @@
       "Cultural",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Men's Club Soccer",
@@ -576,10 +438,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Men's Rugby",
@@ -588,10 +447,7 @@
       "Club Sports",
       "Competitive"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "20 to 50 members"
   },
   {
     "name": "Mixed Company",
@@ -600,10 +456,7 @@
       "A Cappella",
       "Performing Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Mock Trial",
@@ -613,10 +466,7 @@
       "Competitive",
       "Public speaking"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application & Interview Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "20 to 50 members"
   },
   {
     "name": "Motherpuckers",
@@ -625,10 +475,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Muslim Student Association",
@@ -637,10 +484,7 @@
       "Religious/Spiritual",
       "Cultural"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "National Society of Black Engineers (NSBE)",
@@ -650,10 +494,7 @@
       "Cultural",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Olde Club",
@@ -663,10 +504,7 @@
       "Performing Arts",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Organizing to Redefine \"Asian\" Activism (ORAA)",
@@ -676,10 +514,7 @@
       "Cultural",
       "Politics"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Our Arts Spoken In Soul (O.A.S.I.S)",
@@ -689,10 +524,7 @@
       "Performing Arts",
       "Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Outsiders",
@@ -701,10 +533,7 @@
       "Outdoors",
       "Recreation"
     ],
-    "size": "50 to 100 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "50 to 100 members"
   },
   {
     "name": "Petey Greene Club",
@@ -713,10 +542,7 @@
       "Community Service",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "PsiPhi (Not a Frat)",
@@ -725,10 +551,7 @@
       "Special Interest",
       "Social"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "QuestBridge",
@@ -738,10 +561,7 @@
       "Mentorship",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Rhythm N' Motion (RnM)",
@@ -751,10 +571,7 @@
       "Performing Arts",
       "Cultural"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Salsa Con Sabor",
@@ -764,10 +581,7 @@
       "Social",
       "Cultural"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "SASA",
@@ -775,10 +589,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SASS",
@@ -788,10 +599,7 @@
       "Advocacy",
       "Community Service"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Sewing, Up-cycling, Crocheting, and Knitting Club (SUCK)",
@@ -800,10 +608,7 @@
       "Special Interest",
       "Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Sexual Health Advocates (SHA)",
@@ -813,10 +618,7 @@
       "Peer Education",
       "Advocacy"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "Sixteen Feet",
@@ -825,10 +627,7 @@
       "A Cappella",
       "Performing Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Ski Club",
@@ -838,10 +637,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Society of Asian Scientists and Engineers (SASE)",
@@ -852,10 +648,7 @@
       "Pre-professional",
       "Cultural"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Society of Women Engineers (SWE)",
@@ -865,10 +658,7 @@
       "Special Interest",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SOSA",
@@ -878,10 +668,7 @@
       "Food",
       "Social"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Small Town, Rural, and Remote Club (STARRS)",
@@ -891,10 +678,7 @@
       "Social",
       "Advising"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Society of Hispanic Professional Engineers (SHPE)",
@@ -904,10 +688,7 @@
       "Cultural",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Speak2Swatties",
@@ -917,10 +698,7 @@
       "Peer Education",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Squash",
@@ -930,10 +708,7 @@
       "Competitive",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "20 to 50 members"
   },
   {
     "name": "Students of Caribbean Ancestry (SOCA)",
@@ -941,10 +716,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SwatAI",
@@ -954,10 +726,7 @@
       "Science",
       "Special Interest"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Actuarial Science Club",
@@ -967,10 +736,7 @@
       "Pre-professional",
       "Academic"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Barbell Club",
@@ -980,10 +746,7 @@
       "Recreation",
       "Health"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Capoeira",
@@ -993,10 +756,7 @@
       "Cultural",
       "Club Sports"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Chabad",
@@ -1005,10 +765,7 @@
       "Religious/Spiritual",
       "Cultural"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Chinese Society",
@@ -1016,10 +773,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "SwatCircus",
@@ -1029,10 +783,7 @@
       "Special Interest",
       "Recreation"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore College Chinese Journal",
@@ -1042,10 +793,7 @@
       "Cultural",
       "Writing"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Conservative Studies (ISI)",
@@ -1054,10 +802,7 @@
       "Politics",
       "Advocacy"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SwatCooks",
@@ -1067,10 +812,7 @@
       "Special Interest",
       "Social"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Deutsch Club",
@@ -1079,10 +821,7 @@
       "Cultural",
       "Global affairs"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Disability Association (SDA)",
@@ -1092,10 +831,7 @@
       "Special Interest",
       "Health"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SwatDoulas",
@@ -1105,10 +841,7 @@
       "Advocacy",
       "Mentorship"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore GCC Family Group",
@@ -1117,10 +850,7 @@
       "Religious/Spiritual",
       "Social"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Fencing Club",
@@ -1129,10 +859,7 @@
       "Club Sports",
       "Competitive"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Health Humanities (SHH)",
@@ -1142,10 +869,7 @@
       "Publication",
       "Arts"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Health Society (SHS)",
@@ -1155,10 +879,7 @@
       "Mentorship",
       "Pre-professional"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swatties for Immigrant Rights (SIR)",
@@ -1167,10 +888,7 @@
       "Advocacy",
       "Civic engagement"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Indigenous Student Association (SISA)",
@@ -1178,10 +896,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore International Relations Club",
@@ -1191,10 +906,7 @@
       "Politics",
       "Public speaking"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Judo",
@@ -1203,10 +915,7 @@
       "Club Sports",
       "Competitive"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore K-Pop Club",
@@ -1216,10 +925,7 @@
       "Music",
       "Social"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Magic the Gathering Club",
@@ -1229,10 +935,7 @@
       "Competitive",
       "Social"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Pan-Asian Association (SPAA)",
@@ -1241,10 +944,7 @@
       "Cultural",
       "Umbrella Organization"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": false,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Physics Club",
@@ -1254,10 +954,7 @@
       "Academic",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Pre-Law Society (SPLS)",
@@ -1267,10 +964,7 @@
       "Pre-professional",
       "Advising"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Printmaking Society",
@@ -1279,10 +973,7 @@
       "Arts",
       "Design"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Project for Eastern European Relations (SPEER)",
@@ -1291,10 +982,7 @@
       "Cultural",
       "Global affairs"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore College Computer Society (SCCS)",
@@ -1304,10 +992,7 @@
       "Programming",
       "Instructional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swarthmore Robotics Club",
@@ -1317,10 +1002,7 @@
       "Technology",
       "Special Interest"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Shell Eco-Marathon Team",
@@ -1330,10 +1012,7 @@
       "Environmental",
       "Competitive"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swat Thai",
@@ -1342,10 +1021,7 @@
       "Cultural",
       "Food"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Quizbowl",
@@ -1354,10 +1030,7 @@
       "Competitive",
       "Academic"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application & Interview Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Swat Sangha",
@@ -1366,10 +1039,7 @@
       "Religious/Spiritual",
       "Special Interest"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Southeast Asian Student Association (SEASA)",
@@ -1377,10 +1047,7 @@
     "tags": [
       "Cultural"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SwaTango",
@@ -1390,10 +1057,7 @@
       "Social",
       "Cultural"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Taiwanese Association",
@@ -1402,10 +1066,7 @@
       "Cultural",
       "Politics"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Swarthmore Tennis Club",
@@ -1414,10 +1075,7 @@
       "Club Sports",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "Swarthmore Urbanists",
@@ -1427,10 +1085,7 @@
       "Environmental",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "SwatVotes",
@@ -1440,10 +1095,7 @@
       "Advocacy",
       "Politics"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Swing Club",
@@ -1453,10 +1105,7 @@
       "Social",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "20 to 50 members"
   },
   {
     "name": "The First Page",
@@ -1465,10 +1114,7 @@
       "Writing",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "The Orpheus Review",
@@ -1478,10 +1124,7 @@
       "Music",
       "Media"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "The Phoenix",
@@ -1491,10 +1134,7 @@
       "Publication",
       "Media"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "20 to 50 members"
   },
   {
     "name": "Trans at Swat",
@@ -1504,10 +1144,7 @@
       "Advocacy",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Transfer Student Organization",
@@ -1517,10 +1154,7 @@
       "Advising",
       "Social"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "The Tri-Co Law Review",
@@ -1530,10 +1164,7 @@
       "Publication",
       "Writing"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 10 members"
   },
   {
     "name": "The Review",
@@ -1543,10 +1174,7 @@
       "Writing",
       "Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "The Earthworms (Men's Ultimate Frisbee)",
@@ -1556,10 +1184,7 @@
       "Competitive",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "20 to 50 members"
   },
   {
     "name": "Vertigo-go",
@@ -1568,10 +1193,7 @@
       "Comedy",
       "Performing Arts"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Audition Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   },
   {
     "name": "Voices",
@@ -1581,10 +1203,7 @@
       "Media",
       "Publication"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "20 to 50 members"
   },
   {
     "name": "Women and Gender-nonconforming Economics Students (WAGES)",
@@ -1594,10 +1213,7 @@
       "Mentorship",
       "Business"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Women's Ultimate Frisbee (Warmothers)",
@@ -1607,10 +1223,7 @@
       "Competitive",
       "Recreation"
     ],
-    "size": "20 to 50 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Tryout Required",
-    "recruitingCycle": "Both Semesters"
+    "size": "20 to 50 members"
   },
   {
     "name": "Women+ in Computer Science (W+ICS)",
@@ -1620,10 +1233,7 @@
       "Special Interest",
       "Mentorship"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "WSRN",
@@ -1633,10 +1243,7 @@
       "Music",
       "Special Interest"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "Youth for Innocence",
@@ -1646,10 +1253,7 @@
       "Law",
       "Community Service"
     ],
-    "size": "less than 10 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 10 members"
   },
   {
     "name": "Young Democratic Socialists of America (YDSA)",
@@ -1659,10 +1263,7 @@
       "Advocacy",
       "Civic engagement"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Open Membership",
-    "recruitingCycle": "Open"
+    "size": "less than 20 members"
   },
   {
     "name": "180 Degrees Consulting",
@@ -1672,9 +1273,6 @@
       "Business",
       "Pre-professional"
     ],
-    "size": "less than 20 members",
-    "isAcceptingMembers": true,
-    "membershipProcess": "Application & Interview Required",
-    "recruitingCycle": "Fall Semester"
+    "size": "less than 20 members"
   }
 ]

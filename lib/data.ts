@@ -2,8 +2,6 @@ import { Prisma, type Club as ClubRow } from "@prisma/client";
 import { prisma } from "./db";
 import {
   CLUB_SIZES,
-  MEMBERSHIP_PROCESSES,
-  RECRUITING_CYCLES,
   type Club,
 } from "./clubs";
 import { TAGS, type Tag } from "./tags";
@@ -27,17 +25,6 @@ export function toClub(row: ClubRow): Club {
       (TAGS as readonly string[]).includes(tag)
     ),
     size: requiredClubValue(CLUB_SIZES, row.size, "size"),
-    isAcceptingMembers: row.isAcceptingMembers,
-    membershipProcess: requiredClubValue(
-      MEMBERSHIP_PROCESSES,
-      row.membershipProcess,
-      "membership process",
-    ),
-    recruitingCycle: requiredClubValue(
-      RECRUITING_CYCLES,
-      row.recruitingCycle,
-      "recruiting cycle",
-    ),
     instagram: row.instagram,
     email: row.email,
     website: row.website,

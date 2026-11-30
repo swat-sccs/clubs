@@ -5,8 +5,6 @@ import { useActionState, useEffect, useState } from "react";
 import type { ClubFormState } from "@/app/clubs/new/actions";
 import {
   CLUB_SIZES,
-  MEMBERSHIP_PROCESSES,
-  RECRUITING_CYCLES,
   type Club,
 } from "@/lib/clubs";
 import { TAGS } from "@/lib/tags";
@@ -234,20 +232,6 @@ export default function ClubForm({
         options={CLUB_SIZES}
         initialValue={club?.size}
       />
-      <SelectField
-        name="membershipProcess"
-        label="Membership process"
-        placeholder="How do people join?"
-        options={MEMBERSHIP_PROCESSES}
-        initialValue={club?.membershipProcess}
-      />
-      <SelectField
-        name="recruitingCycle"
-        label="Recruiting cycle"
-        placeholder="When do you recruit?"
-        options={RECRUITING_CYCLES}
-        initialValue={club?.recruitingCycle}
-      />
 
       <Field>
         <FieldLabel htmlFor="club-meeting">When and where you meet (optional)</FieldLabel>
@@ -293,21 +277,6 @@ export default function ClubForm({
           placeholder="https://"
           className="h-11 text-base"
         />
-      </Field>
-
-      <Field orientation="horizontal" className="gap-3">
-        <Checkbox
-          id="accepting-members"
-          name="isAcceptingMembers"
-          defaultChecked={club?.isAcceptingMembers}
-          className="size-5"
-        />
-        <FieldLabel
-          htmlFor="accepting-members"
-          className="flex-1 text-base font-normal"
-        >
-          We&#39;re currently accepting new members
-        </FieldLabel>
       </Field>
 
       {state.error && (
