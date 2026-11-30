@@ -16,7 +16,7 @@ import {
 import ClubAvatar from "@/components/ClubAvatar";
 import ClubLogoUpload from "@/components/ClubLogoUpload";
 import FollowButton from "@/components/FollowButton";
-import { auth } from "@/lib/auth";
+import { requireUser } from "@/lib/authorization";
 import { getClubBySlug } from "@/lib/data";
 import { prisma } from "@/lib/db";
 import { instagramHref, websiteHref } from "@/lib/contact";
@@ -42,7 +42,7 @@ export async function generateMetadata(
 
 export default async function ClubPage(props: PageProps<"/clubs/[slug]">) {
   const { slug } = await props.params;
-  const session = await auth();
+  const session = await requireUser(`/clubs/${slug}`);
   const access = session?.user?.id
     ? await prisma.club.findUnique({
         where: { slug },

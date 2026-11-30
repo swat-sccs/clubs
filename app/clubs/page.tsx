@@ -1,5 +1,5 @@
 import ClubsExplorer from "@/components/ClubsExplorer";
-import { auth } from "@/lib/auth";
+import { requireUser } from "@/lib/authorization";
 import { getClubs } from "@/lib/data";
 import { prisma } from "@/lib/db";
 
@@ -7,7 +7,7 @@ import { prisma } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export default async function ClubsPage() {
-  const session = await auth();
+  const session = await requireUser("/clubs");
   const [clubs, follows] = await Promise.all([
     getClubs(),
     session?.user?.id

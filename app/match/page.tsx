@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { requireUser } from "@/lib/authorization";
 import { matchClubs, type ClubMatch } from "@/lib/match";
 
 export const dynamic = "force-dynamic";
@@ -47,6 +48,7 @@ function MatchCard({ match }: { match: ClubMatch }) {
 }
 
 export default async function MatchPage(props: PageProps<"/match">) {
+  await requireUser("/match");
   const searchParams = await props.searchParams;
   const raw = Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q;
   const query = raw?.trim().slice(0, 2000) ?? "";
