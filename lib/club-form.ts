@@ -3,8 +3,6 @@ import "server-only";
 import { isLikelyEmail } from "@/lib/contact";
 import {
   CLUB_SIZES,
-  MEMBERSHIP_PROCESSES,
-  RECRUITING_CYCLES,
   type Club,
 } from "@/lib/clubs";
 import { TAGS, type Tag } from "@/lib/tags";
@@ -37,15 +35,6 @@ export function parseClubFormData(
     ),
   );
   const size = oneOf(CLUB_SIZES, formData.get("size"));
-  const membershipProcess = oneOf(
-    MEMBERSHIP_PROCESSES,
-    formData.get("membershipProcess"),
-  );
-  const recruitingCycle = oneOf(
-    RECRUITING_CYCLES,
-    formData.get("recruitingCycle"),
-  );
-  const isAcceptingMembers = formData.get("isAcceptingMembers") === "on";
   const instagram = optionalField(formData.get("instagram"), 80);
   const email = optionalField(formData.get("email"), 120);
   const website = optionalField(formData.get("website"), 200);
@@ -58,7 +47,7 @@ export function parseClubFormData(
     return { data: null, error: "Description must be between 10 and 2000 characters." };
   }
   if (tags.length === 0) return { data: null, error: "Pick at least one tag." };
-  if (!size || !membershipProcess || !recruitingCycle) {
+  if (!size) {
     return { data: null, error: "Please fill in every dropdown." };
   }
   if (instagram.tooLong || email.tooLong || website.tooLong || meetingInfo.tooLong) {
@@ -77,9 +66,6 @@ export function parseClubFormData(
       description,
       tags,
       size,
-      isAcceptingMembers,
-      membershipProcess,
-      recruitingCycle,
       instagram: instagram.value,
       email: email.value,
       website: website.value,

@@ -303,10 +303,9 @@ export default async function AdminRequestsPage(
               </div>
               <p className="mt-4 whitespace-pre-wrap leading-7 text-foreground/85">{request.description}</p>
               <p className="mt-3 text-sm text-muted-foreground">
-                {request.tags.join(" · ")} · {request.size} · {request.membershipProcess} · {request.recruitingCycle}
+                {request.tags.join(" · ")} · {request.size}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                {request.isAcceptingMembers ? "Accepting members" : "Not accepting members"}
                 {request.meetingInfo ? ` · ${request.meetingInfo}` : ""}
               </p>
               {(request.email || request.instagram || request.website) && (

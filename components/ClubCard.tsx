@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bookmark, CheckCircle2, Users, XCircle } from "lucide-react";
+import { Bookmark, Users } from "lucide-react";
 import type { Club } from "@/lib/clubs";
 import { cn } from "@/lib/utils";
 import ClubAvatar from "@/components/ClubAvatar";
@@ -91,18 +91,6 @@ function ClubCard({
           <Users className="size-4" />
           {club.size}
         </span>
-        <span>{club.membershipProcess}</span>
-        {club.isAcceptingMembers ? (
-          <span className="flex items-center gap-1.5 rounded-full bg-green-600/10 px-2.5 py-0.5 font-medium text-green-700 dark:bg-green-400/10 dark:text-green-400">
-            <CheckCircle2 className="size-4" />
-            Taking members
-          </span>
-        ) : (
-          <span className="flex items-center gap-1.5 rounded-full bg-red-600/8 px-2.5 py-0.5 font-medium text-red-700/80 dark:bg-red-400/10 dark:text-red-400">
-            <XCircle className="size-4" />
-            Not taking members
-          </span>
-        )}
       </div>
     </article>
   );

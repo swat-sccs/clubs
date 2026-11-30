@@ -9,7 +9,7 @@ Built and run by [SCCS](https://sccs.swarthmore.edu). Live at
 ## What it does
 
 - Browse and search all ~130 student organizations, filter by tag,
-  size, membership process, and recruiting cycle. Bookmark the ones you like;
+  size. Bookmark the ones you like;
   bookmarks stay in your browser.
 - Anyone with an SCCS account can request a club at `/clubs/new` or claim an
   existing club page. SCCS administrators review both kinds of requests before

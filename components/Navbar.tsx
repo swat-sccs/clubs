@@ -6,8 +6,6 @@ import { buildClubStats } from "@/lib/clubs";
 import type {
   Club,
   ClubSize,
-  MembershipProcess,
-  RecruitingCycle,
 } from "@/lib/clubs";
 import type { Tag as TagValue } from "@/lib/tags";
 import { cn } from "@/lib/utils";
@@ -138,9 +136,6 @@ function toCountOptions(counts: ReadonlyMap<string, number>): CountOption[] {
 export type NavbarOptions = {
   tags: CountOption[];
   sizes: CountOption[];
-  membershipProcesses: CountOption[];
-  recruitingCycles: CountOption[];
-  acceptingMembers: CountOption[];
 };
 
 /** Club data comes from the database per request, so the option lists are a
@@ -151,21 +146,8 @@ export function buildNavbarOptions(clubs: readonly Club[]): NavbarOptions {
   return {
     tags: toCountOptions(stats.tagCounts),
     sizes: toCountOptions(stats.sizeCounts),
-    membershipProcesses: toCountOptions(stats.membershipProcessCounts),
-    recruitingCycles: toCountOptions(stats.recruitingCycleCounts),
-    acceptingMembers: [
-      {
-        value: "true",
-        label: "Is Accepting Members",
-        labelLower: "is accepting members",
-        count: stats.acceptingMembersCount,
-      },
-    ],
   };
 }
-
-const ACCEPTING_SELECTED: ReadonlySet<string> = new Set(["true"]);
-const NONE_SELECTED: ReadonlySet<string> = new Set();
 
 function FilterSearchDropdown({
   placeholder,
@@ -327,12 +309,6 @@ type NavbarProps = {
   onOrderingChange: (ordering: ClubOrdering) => void;
   selectedSizes: Set<ClubSize>;
   onToggleSize: (size: string) => void;
-  selectedMembershipProcesses: Set<MembershipProcess>;
-  onToggleMembershipProcess: (process: string) => void;
-  acceptingMembersOnly: boolean;
-  onToggleAcceptingMembers: () => void;
-  selectedRecruitingCycles: Set<RecruitingCycle>;
-  onToggleRecruitingCycle: (cycle: string) => void;
 };
 
 export type ClubOrdering = "default" | "alphabetical" | "bookmarks";
@@ -348,12 +324,6 @@ const Navbar = ({
   onOrderingChange,
   selectedSizes,
   onToggleSize,
-  selectedMembershipProcesses,
-  onToggleMembershipProcess,
-  acceptingMembersOnly,
-  onToggleAcceptingMembers,
-  selectedRecruitingCycles,
-  onToggleRecruitingCycle,
 }: NavbarProps) => {
   return (
     <div className="flex w-full flex-col gap-5">
@@ -409,17 +379,6 @@ const Navbar = ({
 
       <Separator />
 
-      <FilterSection title="General Membership Process">
-        <CheckboxFilterGroup
-          legend="General Membership Process"
-          options={options.membershipProcesses}
-          selected={selectedMembershipProcesses}
-          onToggle={onToggleMembershipProcess}
-        />
-      </FilterSection>
-
-      <Separator />
-
       <FilterSection title="Size">
         <CheckboxFilterGroup
           legend="Size"
@@ -431,25 +390,6 @@ const Navbar = ({
 
       <Separator />
 
-      <FilterSection title="Accepting Members">
-        <CheckboxFilterGroup
-          legend="Accepting Members"
-          options={options.acceptingMembers}
-          selected={acceptingMembersOnly ? ACCEPTING_SELECTED : NONE_SELECTED}
-          onToggle={onToggleAcceptingMembers}
-        />
-      </FilterSection>
-
-      <Separator />
-
-      <FilterSection title="Recruiting Cycle">
-        <CheckboxFilterGroup
-          legend="Recruiting Cycle"
-          options={options.recruitingCycles}
-          selected={selectedRecruitingCycles}
-          onToggle={onToggleRecruitingCycle}
-        />
-      </FilterSection>
     </div>
   );
 };

@@ -54,9 +54,6 @@ model Club {
   description        String
   tags               String[]
   size               String
-  isAcceptingMembers Boolean
-  membershipProcess  String
-  recruitingCycle    String
 
   instagram     String?
   email         String?
@@ -173,9 +170,6 @@ model ClubCreationRequest {
   description        String
   tags               String[]
   size               String
-  isAcceptingMembers Boolean
-  membershipProcess  String
-  recruitingCycle    String
   instagram          String?
   email              String?
   website            String?

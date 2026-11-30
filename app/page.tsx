@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 const features = [
   {
     title: "Search & filter",
-    body: "Slice the directory by tags, size, and membership process until only your kind of clubs remain.",
+    body: "Slice the directory by tags and size until only your kind of clubs remain.",
   },
   {
     title: "Bookmark favorites",
@@ -35,8 +35,7 @@ function SectionLabel({ label }: { label: string }) {
 
 export default async function Home() {
   const clubs = await getClubs();
-  const { acceptingMembersCount: acceptingCount, tagCounts } =
-    buildClubStats(clubs);
+  const { tagCounts } = buildClubStats(clubs);
   const tagIndex = Array.from(tagCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 14);
@@ -67,8 +66,6 @@ export default async function Home() {
 
             <p className="mt-8 flex max-w-xl animate-fade-rise flex-wrap gap-x-3 gap-y-1 border-y border-border py-2.5 text-[0.85rem] font-medium tracking-[0.14em] text-muted-foreground uppercase animation-delay-300 tabular-nums">
               <span>{clubs.length} clubs</span>
-              <span aria-hidden="true">·</span>
-              <span>{acceptingCount} taking members</span>
             </p>
 
             <div className="mt-9 flex animate-fade-rise flex-col gap-3 animation-delay-300 sm:flex-row sm:items-center">
@@ -181,9 +178,6 @@ export default async function Home() {
             Your next <WordRoll words={["four", "three", "two", "one"]} /> years
             start at a club meeting
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-[1.6] text-foreground/75">
-            {acceptingCount} clubs are taking new members right now. Go say hi.
-          </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/clubs"

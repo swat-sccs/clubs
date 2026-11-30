@@ -40,8 +40,7 @@ export default function FAQPage() {
               <Link href="/clubs" className="font-medium text-sccs underline">
                 full directory
               </Link>
-              . Search by name, and filter by tags, size, membership
-              process, and recruiting cycle.
+              . Search by name, and filter by tags and size.
             </li>
             <li>
               Open a club&apos;s page for its full profile, including meeting
