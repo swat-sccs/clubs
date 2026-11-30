@@ -1,5 +1,5 @@
 import FeedList from "@/components/FeedList";
-import { auth } from "@/lib/auth";
+import { requireUser } from "@/lib/authorization";
 import { campusNow } from "@/lib/events";
 import { getFeedPage, type FeedView } from "@/lib/feed";
 import { readRsvpBrowserHash } from "@/lib/rsvp-browser";
@@ -13,7 +13,7 @@ export const metadata = {
 
 export default async function FeedPage(props: PageProps<"/feed">) {
   const [session, browserIdHash, searchParams] = await Promise.all([
-    auth(),
+    requireUser("/feed"),
     readRsvpBrowserHash(),
     props.searchParams,
   ]);
