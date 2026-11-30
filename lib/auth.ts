@@ -22,6 +22,7 @@ declare module "next-auth" {
       username: string;
       groups: string[];
       isAdmin: boolean;
+      isOseAdmin: boolean;
       name?: string | null;
       email?: string | null;
       image?: string | null;
@@ -287,11 +288,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       session.user.groups = groups;
       const directoryAdmin = isDirectoryAdmin(groups);
       session.user.isAdmin = directoryAdmin;
+      session.user.isOseAdmin = false;
       if (session.user.id) {
         try {
           let appUser = await prisma.appUser.findUnique({
             where: { id: session.user.id },
-            select: { isAppAdmin: true, isDirectoryAdmin: true },
+            select: { isAppAdmin: true, isDirectoryAdmin: true, isOseAdmin: true },
           });
           if (!appUser) {
             await recordSignIn({
@@ -302,7 +304,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               email: session.user.email ?? null,
               directoryAdmin,
             });
-            appUser = { isAppAdmin: false, isDirectoryAdmin: directoryAdmin };
+            appUser = {
+              isAppAdmin: false,
+              isDirectoryAdmin: directoryAdmin,
+              isOseAdmin: false,
+            };
           } else if (appUser.isDirectoryAdmin !== directoryAdmin) {
             await prisma.appUser.updateMany({
               where: { id: session.user.id },
@@ -313,6 +319,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             groups,
             Boolean(appUser?.isAppAdmin),
           );
+          session.user.isOseAdmin =
+            !session.user.isAdmin && Boolean(appUser?.isOseAdmin);
         } catch (error) {
           console.error("Unable to read application-admin access", error);
         }

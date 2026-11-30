@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AdminAuditLog from "@/components/AdminAuditLog";
 import { getAuditLogPage } from "@/lib/audit-log";
-import { requireAdmin } from "@/lib/authorization";
+import { requireFullAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ function activityHref(updatedPage: number) {
 export default async function AdminActivityPage(
   props: PageProps<"/admin/activity">,
 ) {
-  await requireAdmin("/admin/activity");
+  await requireFullAdmin("/admin/activity");
   const searchParams = await props.searchParams;
   const requestedPage = pageNumber(searchParams.updatedPage);
   const updatedCount = await prisma.club.count();

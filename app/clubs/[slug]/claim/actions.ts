@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
-import { requireAdmin, requireUser } from "@/lib/authorization";
+import { requireFullAdmin, requireUser } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import {
   assertRateLimit,
@@ -16,7 +16,7 @@ export type ClaimRequestState = { error: string | null };
 export async function claimClubAsAdmin(slug: string, formData: FormData) {
   void formData;
 
-  const session = await requireAdmin(`/clubs/${slug}/claim`);
+  const session = await requireFullAdmin(`/clubs/${slug}/claim`);
   const club = await prisma.club.findUnique({
     where: { slug },
     select: {

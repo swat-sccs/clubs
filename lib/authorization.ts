@@ -3,6 +3,7 @@ import "server-only";
 import type { Session } from "next-auth";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { isOseAdminPath } from "@/lib/admin-access";
 import { prisma } from "@/lib/db";
 
 export async function requireUser(nextPath: string) {
@@ -15,7 +16,15 @@ export async function requireUser(nextPath: string) {
 
 export async function requireAdmin(nextPath = "/admin/requests") {
   const session = await requireUser(nextPath);
-  if (!session.user.isAdmin) redirect("/");
+  if (session.user.isAdmin) return session;
+  if (!session.user.isOseAdmin) redirect("/");
+  if (!isOseAdminPath(nextPath)) redirect("/admin");
+  return session;
+}
+
+export async function requireFullAdmin(nextPath = "/admin") {
+  const session = await requireUser(nextPath);
+  if (!session.user.isAdmin) redirect("/admin");
   return session;
 }
 
