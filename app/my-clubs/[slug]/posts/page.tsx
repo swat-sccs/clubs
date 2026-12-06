@@ -25,9 +25,11 @@ export default async function ManagePostsPage(
   const moderationMessage =
     searchParams.submitted === "pending" || searchParams.updated === "pending"
       ? "Your post is under review because an automated safety check flagged content that may violate the Terms of Service. It is not public yet."
-      : searchParams.updated === "published"
-        ? "Your changes are live."
-        : null;
+      : searchParams.updated === "resubmitted"
+        ? "Your post was resubmitted and is waiting for administrator review. It is not public yet."
+        : searchParams.updated === "published"
+          ? "Your changes are live."
+          : null;
   const club = await prisma.club.findUnique({
     where: { slug },
     select: { id: true, name: true },
@@ -162,7 +164,7 @@ export default async function ManagePostsPage(
                     <p className="mt-3 rounded-lg bg-destructive/5 px-3 py-2 text-sm text-destructive">
                       <span className="font-semibold">Review note:</span>{" "}
                       {post.moderationNote ||
-                        "No note was provided. Edit the post to submit it again."}
+                        "No note was provided. Edit the post to resubmit it for review."}
                     </p>
                   )}
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
