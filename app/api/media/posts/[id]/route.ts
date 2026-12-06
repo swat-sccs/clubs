@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { mediaResponse } from "@/lib/media-response";
-import { canEditClub } from "@/lib/authorization";
+import { auth } from "@/lib/auth";
+import { canEditClub, canReviewClubContent } from "@/lib/authorization";
 import { isClubPublic } from "@/lib/data";
 
 export const runtime = "nodejs";
@@ -28,8 +29,14 @@ export async function GET(
   if (!post?.imageObjectKey) return new Response(null, { status: 404 });
   const isPrivate =
     post.moderationStatus !== "PUBLISHED" || !isClubPublic(post.club);
-  if (isPrivate && !(await canEditClub(post.clubId))) {
-    return new Response(null, { status: 404 });
+  if (isPrivate) {
+    const session = await auth();
+    if (
+      !canReviewClubContent(session) &&
+      !(await canEditClub(post.clubId, session))
+    ) {
+      return new Response(null, { status: 404 });
+    }
   }
   return mediaResponse(post.imageObjectKey, { private: isPrivate });
 }

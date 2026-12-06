@@ -28,6 +28,15 @@ export async function requireFullAdmin(nextPath = "/admin") {
   return session;
 }
 
+/**
+ * Full administrators and OSE administrators review submissions, so they may
+ * read unpublished club content (hidden clubs, held post images) without
+ * being able to edit it.
+ */
+export function canReviewClubContent(session: Session | null) {
+  return Boolean(session?.user?.isAdmin || session?.user?.isOseAdmin);
+}
+
 export async function canEditClub(
   clubId: string,
   session: Session | null = null,
