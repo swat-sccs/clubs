@@ -159,17 +159,20 @@ func (s *server) handleMatch(w http.ResponseWriter, r *http.Request) {
 		SELECT c."id", c."name", e."vector"
 		FROM "ClubEmbedding" e
 		JOIN "Club" c ON c."id" = e."clubId"
-		WHERE c."visibilityOverride" = true
-		   OR (
-		       c."visibilityOverride" IS NULL
-		       AND (
-			c."createdAt" >= now() - make_interval(days => $1)
-		           OR EXISTS (
-		               SELECT 1 FROM "ClubEditor" editor
-		               WHERE editor."clubId" = c."id"
-		           )
-		       )
-		   )`, s.visibilityGraceDays)
+		WHERE e."model" = $2
+		  AND (
+		      c."visibilityOverride" = true
+		      OR (
+		          c."visibilityOverride" IS NULL
+		          AND (
+		              c."createdAt" >= now() - make_interval(days => $1)
+		              OR EXISTS (
+		                  SELECT 1 FROM "ClubEditor" editor
+		                  WHERE editor."clubId" = c."id"
+		              )
+		          )
+		      )
+		  )`, s.visibilityGraceDays, embedModel)
 	if err != nil {
 		log.Printf("load embeddings: %v", err)
 		httpError(w, http.StatusInternalServerError, "database error")
@@ -204,7 +207,8 @@ func (s *server) handleMatch(w http.ResponseWriter, r *http.Request) {
 }
 
 // refreshEmbeddings embeds every club whose row is newer than its cached
-// embedding (or has none). A no-op on the common path.
+// embedding, has none, or was embedded with a different model (vectors from
+// different models are not comparable). A no-op on the common path.
 func (s *server) refreshEmbeddings(ctx context.Context) error {
 	s.refreshMu.Lock()
 	defer s.refreshMu.Unlock()
@@ -226,8 +230,12 @@ func (s *server) refreshEmbeddings(ctx context.Context) error {
 				)
 			)
 		)
-		AND (e."clubId" IS NULL OR e."updatedAt" < c."updatedAt")`,
-		s.visibilityGraceDays)
+		AND (
+			e."clubId" IS NULL
+			OR e."updatedAt" < c."updatedAt"
+			OR e."model" <> $2
+		)`,
+		s.visibilityGraceDays, embedModel)
 	if err != nil {
 		return fmt.Errorf("query stale clubs: %w", err)
 	}
