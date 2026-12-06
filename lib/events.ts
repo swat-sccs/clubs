@@ -113,3 +113,26 @@ export function campusNow() {
     time: `${values.hour}:${values.minute}`,
   };
 }
+
+const campusDateTimeFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: CAMPUS_TIME_ZONE,
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+const campusDateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: CAMPUS_TIME_ZONE,
+  dateStyle: "medium",
+});
+
+/**
+ * Server components render in the container's time zone (UTC in
+ * production), so timestamps must be formatted in campus time explicitly.
+ */
+export function formatCampusDateTime(value: Date) {
+  return campusDateTimeFormat.format(value);
+}
+
+export function formatCampusDate(value: Date) {
+  return campusDateFormat.format(value);
+}

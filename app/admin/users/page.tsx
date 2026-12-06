@@ -4,6 +4,7 @@ import AdminAccessForm from "@/components/AdminAccessForm";
 import AdminUserSearch from "@/components/AdminUserSearch";
 import { requireAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
+import { formatCampusDate, formatCampusDateTime } from "@/lib/events";
 
 export const dynamic = "force-dynamic";
 const PAGE_SIZE = 30;
@@ -142,8 +143,8 @@ export default async function AdminUsersPage({
                       <p className="truncate text-sm text-muted-foreground">{user.email}</p>
                     )}
                     <p className="mt-2 text-xs text-muted-foreground">
-                      First signed in {user.firstSignedInAt.toLocaleDateString()} · Last signed in{" "}
-                      {user.lastSignedInAt.toLocaleString()}
+                      First signed in {formatCampusDate(user.firstSignedInAt)} · Last signed in{" "}
+                      {formatCampusDateTime(user.lastSignedInAt)}
                     </p>
                   </div>
 
