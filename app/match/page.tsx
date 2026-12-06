@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { requireUser } from "@/lib/authorization";
 import { matchClubs, type ClubMatch } from "@/lib/match";
+import { RateLimitError } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -48,19 +49,23 @@ function MatchCard({ match }: { match: ClubMatch }) {
 }
 
 export default async function MatchPage(props: PageProps<"/match">) {
-  await requireUser("/match");
+  const session = await requireUser("/match");
   const searchParams = await props.searchParams;
   const raw = Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q;
   const query = raw?.trim().slice(0, 2000) ?? "";
 
   let matches: ClubMatch[] | null = null;
-  let failed = false;
+  let failure: "rate-limited" | "unavailable" | null = null;
   if (query) {
     try {
-      matches = await matchClubs(query);
+      matches = await matchClubs(query, { userId: session.user.id });
     } catch (error) {
-      console.error("club matching failed:", error);
-      failed = true;
+      if (error instanceof RateLimitError) {
+        failure = "rate-limited";
+      } else {
+        console.error("club matching failed:", error);
+        failure = "unavailable";
+      }
     }
   }
 
@@ -97,8 +102,21 @@ export default async function MatchPage(props: PageProps<"/match">) {
         </button>
       </form>
 
-      {failed && (
-        <p className="mt-8 rounded-xl border border-dashed border-border bg-card/60 p-6 text-muted-foreground">
+      {failure === "rate-limited" && (
+        <p
+          role="alert"
+          className="mt-8 rounded-xl border border-dashed border-border bg-card/60 p-6 text-muted-foreground"
+        >
+          You&#39;ve run a lot of matches in the last minute. Wait a moment and
+          try again.
+        </p>
+      )}
+
+      {failure === "unavailable" && (
+        <p
+          role="alert"
+          className="mt-8 rounded-xl border border-dashed border-border bg-card/60 p-6 text-muted-foreground"
+        >
           Matching is unavailable right now (the embedding server may be
           waking up). Plain old browsing still works:{" "}
           <Link href="/clubs" className="font-medium text-sccs underline">
@@ -108,10 +126,24 @@ export default async function MatchPage(props: PageProps<"/match">) {
         </p>
       )}
 
+      {matches && matches.length === 0 && (
+        <p
+          role="status"
+          className="mt-8 rounded-xl border border-dashed border-border bg-card/60 p-6 text-muted-foreground"
+        >
+          No clubs matched that description yet. Try describing your interests
+          differently, or{" "}
+          <Link href="/clubs" className="font-medium text-sccs underline">
+            browse all clubs
+          </Link>
+          .
+        </p>
+      )}
+
       {matches && matches.length > 0 && (
         <div className="mt-8 flex flex-col gap-4">
           {matches.map((match) => (
-            <MatchCard key={match.club.name} match={match} />
+            <MatchCard key={match.club.id} match={match} />
           ))}
         </div>
       )}
