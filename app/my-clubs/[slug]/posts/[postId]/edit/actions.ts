@@ -93,7 +93,12 @@ export async function updatePost(
               reason: "The image safety check needs administrator review.",
             }
           : await moderateStoredPostImage(post.imageObjectKey);
-  const requiresReview = textModeration.flagged || imageModeration.flagged;
+  // A post an administrator denied or took down must go back through human
+  // review; otherwise re-saving it unchanged would republish it, because its
+  // previously approved text hash and image still match.
+  const previouslyDenied = post.moderationStatus === "DENIED";
+  const requiresReview =
+    previouslyDenied || textModeration.flagged || imageModeration.flagged;
 
   let newImageObjectKey: string | null = null;
   try {
@@ -114,6 +119,9 @@ export async function updatePost(
           ...parsed.data,
           moderationStatus: requiresReview ? "PENDING_REVIEW" : "PUBLISHED",
           moderationReason: moderationReason([
+            previouslyDenied
+              ? "An administrator previously denied this post; the editor resubmitted it."
+              : null,
             textModeration.reason,
             imageModeration.reason,
           ]),
@@ -180,8 +188,10 @@ export async function updatePost(
   revalidatePath(`/clubs/${slug}`);
   revalidatePath(`/my-clubs/${slug}/posts`);
   redirect(
-    requiresReview
-      ? `/my-clubs/${slug}/posts?updated=pending`
-      : `/my-clubs/${slug}/posts?updated=published`,
+    previouslyDenied
+      ? `/my-clubs/${slug}/posts?updated=resubmitted`
+      : requiresReview
+        ? `/my-clubs/${slug}/posts?updated=pending`
+        : `/my-clubs/${slug}/posts?updated=published`,
   );
 }
