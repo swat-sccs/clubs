@@ -69,12 +69,20 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-xl focus:bg-sccs-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-sccs-orange"
+        >
+          Skip to content
+        </a>
         <Header
           userName={session?.user?.name ?? session?.user?.email ?? null}
           isAdmin={session?.user?.isAdmin ?? false}
           isOseAdmin={session?.user?.isOseAdmin ?? false}
         />
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>
