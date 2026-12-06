@@ -5,6 +5,7 @@ import type { ClaimRequestState } from "@/app/clubs/[slug]/claim/actions";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 const INITIAL_STATE: ClaimRequestState = { error: null };
 
@@ -18,7 +19,11 @@ export default function ClaimClubForm({
 }) {
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
   return (
-    <form action={formAction} className="mt-8 flex flex-col gap-6">
+    <form
+      action={formAction}
+      onSubmit={(event) => submitWithoutReset(event, formAction)}
+      className="mt-8 flex flex-col gap-6"
+    >
       <Field>
         <FieldLabel htmlFor="claim-role">Your role in the club</FieldLabel>
         <Input
