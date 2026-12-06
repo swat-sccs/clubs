@@ -24,7 +24,16 @@ export default function ClubLogoUpload({
   hasLogo: boolean;
   className?: string;
 }) {
-  const action = updateClubLogo.bind(null, slug);
+  // A failed retry should not make a just-uploaded logo disappear, so keep the
+  // last successful upload's flags when the next attempt returns an error.
+  const action = async (previous: ClubLogoState, formData: FormData) => {
+    const next = await updateClubLogo(slug, previous, formData);
+    return {
+      ...next,
+      uploaded: next.uploaded || previous.uploaded,
+      version: next.version ?? previous.version,
+    };
+  };
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
 
   return (
@@ -34,13 +43,14 @@ export default function ClubLogoUpload({
           id={id}
           name={name}
           hasLogo={hasLogo || state.uploaded}
+          version={state.version}
           className={className}
         />
         <form action={formAction}>
           <label
             title={hasLogo ? "Replace club logo" : "Upload club logo"}
             className={cn(
-              "absolute -bottom-1 -right-1 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-background bg-sccs-orange text-sccs-ink shadow-md transition-transform hover:scale-105",
+              "absolute -bottom-1 -right-1 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-background bg-sccs-orange text-sccs-ink shadow-md transition-transform hover:scale-105 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-foreground",
               pending && "pointer-events-none opacity-70",
             )}
           >
@@ -72,9 +82,9 @@ export default function ClubLogoUpload({
           {state.error}
         </p>
       )}
-      {state.uploaded && !state.error && (
-        <p aria-live="polite" className="sr-only">Club logo uploaded.</p>
-      )}
+      <p aria-live="polite" className="sr-only">
+        {state.uploaded && !state.error ? "Club logo uploaded." : ""}
+      </p>
     </div>
   );
 }
