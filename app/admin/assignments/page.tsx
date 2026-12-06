@@ -4,6 +4,7 @@ import AdminClubAssignmentsPanel from "@/components/AdminClubAssignmentsPanel";
 import { requireAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { isClubPublic } from "@/lib/data";
+import { formatCampusDate } from "@/lib/events";
 
 export const dynamic = "force-dynamic";
 const PAGE_SIZE = 20;
@@ -89,7 +90,7 @@ export default async function AdminAssignmentsPage(
           visibility: isClubPublic(club) ? "Public" : "Hidden",
           users: club.editors.map((editor) => ({
             ...editor,
-            grantedAtLabel: editor.grantedAt.toLocaleDateString(),
+            grantedAtLabel: formatCampusDate(editor.grantedAt),
           })),
         }))}
       />

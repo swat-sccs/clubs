@@ -3,6 +3,7 @@ import AdminAuditLog from "@/components/AdminAuditLog";
 import { getAuditLogPage } from "@/lib/audit-log";
 import { requireFullAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
+import { formatCampusDateTime } from "@/lib/events";
 
 export const dynamic = "force-dynamic";
 const UPDATED_PAGE_SIZE = 8;
@@ -84,7 +85,7 @@ export default async function AdminActivityPage(
                   {club.name}
                 </Link>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {club.updatedAt.toLocaleString()}
+                  {formatCampusDateTime(club.updatedAt)}
                   {club.updatedBy ? ` · ${club.updatedBy}` : ""}
                 </p>
               </li>

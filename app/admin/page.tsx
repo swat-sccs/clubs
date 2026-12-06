@@ -7,6 +7,7 @@ import {
 import { requireAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { publicClubVisibilityWhere } from "@/lib/data";
+import { formatCampusDateTime } from "@/lib/events";
 
 export const dynamic = "force-dynamic";
 
@@ -108,7 +109,7 @@ export default async function AdminPage(props: PageProps<"/admin">) {
                     </p>
                   </div>
                   <time className="text-sm text-muted-foreground">
-                    {entry.createdAt.toLocaleString()}
+                    {formatCampusDateTime(entry.createdAt)}
                   </time>
                 </li>
               ))}

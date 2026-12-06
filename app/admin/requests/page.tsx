@@ -7,7 +7,7 @@ import {
   moderateClaimRequest,
   moderateCreationRequest,
 } from "./actions";
-import { formatEventDate, formatEventTime } from "@/lib/events";
+import { formatCampusDateTime, formatEventDate, formatEventTime } from "@/lib/events";
 import ConfirmActionButton from "@/components/ConfirmActionButton";
 
 export const dynamic = "force-dynamic";
@@ -213,7 +213,7 @@ export default async function AdminRequestsPage(
                       </h3>
                       <p className="mt-1 text-sm text-muted-foreground">
                         Submitted by {post.authorName ?? "a club editor"} ·{" "}
-                        {post.createdAt.toLocaleString()}
+                        {formatCampusDateTime(post.createdAt)}
                       </p>
                     </div>
                     <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-900">
@@ -296,7 +296,7 @@ export default async function AdminRequestsPage(
                 <div>
                   <h3 className="font-heading text-xl font-semibold">{request.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {requesterLabel(request)} · {request.createdAt.toLocaleString()}
+                    {requesterLabel(request)} · {formatCampusDateTime(request.createdAt)}
                   </p>
                 </div>
                 <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold tracking-wide">{request.status}</span>
@@ -342,7 +342,7 @@ export default async function AdminRequestsPage(
                     <Link href={`/clubs/${request.club.slug}`} className="hover:underline">{request.club.name}</Link>
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {requesterLabel(request)} · {request.role} · {request.createdAt.toLocaleString()}
+                    {requesterLabel(request)} · {request.role} · {formatCampusDateTime(request.createdAt)}
                   </p>
                 </div>
                 <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold tracking-wide">{request.status}</span>

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db";
+import { formatCampusDateTime } from "@/lib/events";
 
 const AUDIT_PAGE_SIZE = 25;
 
@@ -48,7 +49,7 @@ export async function getAuditLogPage(
       actor: entry.actor,
       actorEmail: entry.actorEmail,
       createdAt: entry.createdAt.toISOString(),
-      createdAtLabel: entry.createdAt.toLocaleString(),
+      createdAtLabel: formatCampusDateTime(entry.createdAt),
     })),
     nextCursor: hasMore ? pageRows.at(-1)?.id ?? null : null,
     hasMore,
