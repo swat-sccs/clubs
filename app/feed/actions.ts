@@ -44,7 +44,9 @@ export async function loadFeedPosts(
 ): Promise<FeedPageResult> {
   const session = await auth();
   const userId = session?.user?.id ?? null;
-  if (view === "following" && !userId) {
+  // The feed page requires sign-in; its pagination action must too, or the
+  // feed stays readable to anonymous callers who invoke the action directly.
+  if (!userId) {
     return {
       posts: [],
       hasMore: false,
