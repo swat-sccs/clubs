@@ -25,6 +25,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/ui/field";
+import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 const INITIAL_STATE: ClubFormState = { error: null };
 const SIMILAR_CLUB_DEBOUNCE_MS = 300;
@@ -115,7 +116,11 @@ export default function ClubForm({
   }, [club, name, normalizedLiveName]);
 
   return (
-    <form action={formAction} className="flex flex-col gap-7">
+    <form
+      action={formAction}
+      onSubmit={(event) => submitWithoutReset(event, formAction)}
+      className="flex flex-col gap-7"
+    >
       <Field className="relative">
         <FieldLabel htmlFor="club-name">Club name</FieldLabel>
         <Input

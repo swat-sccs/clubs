@@ -7,6 +7,7 @@ import type { PostFormState } from "@/app/my-clubs/[slug]/posts/new/actions";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 const INITIAL_STATE: PostFormState = { error: null };
 
@@ -36,7 +37,11 @@ export default function PostForm({
   const isEditing = Boolean(post);
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form
+      action={formAction}
+      onSubmit={(event) => submitWithoutReset(event, formAction)}
+      className="flex flex-col gap-6"
+    >
       <Field>
         <FieldLabel htmlFor="post-title">Title</FieldLabel>
         <Input
