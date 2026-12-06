@@ -20,13 +20,16 @@ type MatcherResponse = {
  */
 export async function matchClubs(
   query: string,
-  limit = 8
+  { userId = null, limit = 8 }: { userId?: string | null; limit?: number } = {}
 ): Promise<ClubMatch[]> {
   const matcherUrl = process.env.MATCHER_URL;
   if (!matcherUrl) throw new Error("MATCHER_URL is not configured");
+  // Key the limit to the signed-in user. Without trusted proxy headers every
+  // anonymous identifier collapses into one shared bucket, which would let a
+  // handful of students exhaust matching for the whole campus.
   await assertRateLimit({
     action: "club-match",
-    identifier: await requestRateLimitIdentifier(),
+    identifier: await requestRateLimitIdentifier(userId),
     limit: 10,
     windowMs: 60_000,
   });
