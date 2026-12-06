@@ -18,7 +18,10 @@ function analyticsRange(value: string | string[] | undefined): AnalyticsRange {
 }
 
 export default async function AdminPage(props: PageProps<"/admin">) {
-  await requireAdmin("/admin");
+  const session = await requireAdmin("/admin");
+  // The audit log, including administrator role changes, is limited to full
+  // administrators (see /admin/activity).
+  const canViewActivity = session.user.isAdmin;
   const searchParams = await props.searchParams;
   const rangeDays = analyticsRange(searchParams.days);
 
@@ -32,18 +35,20 @@ export default async function AdminPage(props: PageProps<"/admin">) {
       prisma.club.count({
         where: { NOT: publicClubVisibilityWhere() },
       }),
-      prisma.clubAuditLog.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 6,
-        select: {
-          id: true,
-          clubName: true,
-          action: true,
-          actor: true,
-          createdAt: true,
-          club: { select: { slug: true } },
-        },
-      }),
+      canViewActivity
+        ? prisma.clubAuditLog.findMany({
+            orderBy: { createdAt: "desc" },
+            take: 6,
+            select: {
+              id: true,
+              clubName: true,
+              action: true,
+              actor: true,
+              createdAt: true,
+              club: { select: { slug: true } },
+            },
+          })
+        : [],
       getAdminAnalytics(rangeDays),
     ]);
 
@@ -69,46 +74,48 @@ export default async function AdminPage(props: PageProps<"/admin">) {
 
       <AdminAnalyticsCharts analytics={analytics} />
 
-      <section className="mt-10 rounded-2xl border border-border bg-card p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold">Recent activity</h2>
-            <p className="mt-1 text-muted-foreground">
-              Club changes, moderation decisions, and access updates.
-            </p>
+      {canViewActivity && (
+        <section className="mt-10 rounded-2xl border border-border bg-card p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading text-2xl font-semibold">Recent activity</h2>
+              <p className="mt-1 text-muted-foreground">
+                Club changes, moderation decisions, and access updates.
+              </p>
+            </div>
+            <Link href="/admin/activity" className="font-semibold text-sccs underline">
+              View full activity
+            </Link>
           </div>
-          <Link href="/admin/activity" className="font-semibold text-sccs underline">
-            View full activity
-          </Link>
-        </div>
-        {activity.length === 0 ? (
-          <p className="mt-6 text-muted-foreground">No recorded activity yet.</p>
-        ) : (
-          <ul className="mt-6 divide-y divide-border">
-            {activity.map((entry) => (
-              <li key={entry.id} className="flex flex-col gap-1 py-4 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-semibold text-foreground">
-                    {entry.club ? (
-                      <Link href={`/clubs/${entry.club.slug}`} className="hover:underline">
-                        {entry.clubName}
-                      </Link>
-                    ) : (
-                      entry.clubName
-                    )}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {entry.action.replaceAll("_", " ")} · {entry.actor ?? "System"}
-                  </p>
-                </div>
-                <time className="text-sm text-muted-foreground">
-                  {entry.createdAt.toLocaleString()}
-                </time>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          {activity.length === 0 ? (
+            <p className="mt-6 text-muted-foreground">No recorded activity yet.</p>
+          ) : (
+            <ul className="mt-6 divide-y divide-border">
+              {activity.map((entry) => (
+                <li key={entry.id} className="flex flex-col gap-1 py-4 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="font-semibold text-foreground">
+                      {entry.club ? (
+                        <Link href={`/clubs/${entry.club.slug}`} className="hover:underline">
+                          {entry.clubName}
+                        </Link>
+                      ) : (
+                        entry.clubName
+                      )}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {entry.action.replaceAll("_", " ")} · {entry.actor ?? "System"}
+                    </p>
+                  </div>
+                  <time className="text-sm text-muted-foreground">
+                    {entry.createdAt.toLocaleString()}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </main>
   );
 }

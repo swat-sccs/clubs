@@ -16,7 +16,7 @@ import {
 import ClubAvatar from "@/components/ClubAvatar";
 import ClubLogoUpload from "@/components/ClubLogoUpload";
 import FollowButton from "@/components/FollowButton";
-import { requireUser } from "@/lib/authorization";
+import { canReviewClubContent, requireUser } from "@/lib/authorization";
 import { getClubBySlug } from "@/lib/data";
 import { prisma } from "@/lib/db";
 import { instagramHref, websiteHref } from "@/lib/contact";
@@ -68,7 +68,7 @@ export default async function ClubPage(props: PageProps<"/clubs/[slug]">) {
   const isAdmin = session?.user.isAdmin ?? false;
   const isAssignedEditor = Boolean(access?.editors.length);
   const club = await getClubBySlug(slug, {
-    includeHidden: isAdmin || isAssignedEditor,
+    includeHidden: canReviewClubContent(session) || isAssignedEditor,
   });
   if (!club) notFound();
 

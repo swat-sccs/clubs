@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { mediaResponse } from "@/lib/media-response";
-import { canEditClub } from "@/lib/authorization";
+import { auth } from "@/lib/auth";
+import { canEditClub, canReviewClubContent } from "@/lib/authorization";
 import { isClubPublic } from "@/lib/data";
 
 export const runtime = "nodejs";
@@ -21,8 +22,14 @@ export async function GET(
     },
   });
   if (!club?.logoObjectKey) return new Response(null, { status: 404 });
-  if (!isClubPublic(club) && !(await canEditClub(club.id))) {
-    return new Response(null, { status: 404 });
+  if (!isClubPublic(club)) {
+    const session = await auth();
+    if (
+      !canReviewClubContent(session) &&
+      !(await canEditClub(club.id, session))
+    ) {
+      return new Response(null, { status: 404 });
+    }
   }
   // The route URL is stable when an editor replaces a logo, so browsers must
   // revalidate it instead of holding the old object indefinitely.
