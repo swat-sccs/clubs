@@ -6,11 +6,14 @@ export default function ClubAvatar({
   id,
   name,
   hasLogo,
+  version,
   className,
 }: {
   id: string;
   name: string;
   hasLogo: boolean;
+  /** Cache-busting token; the logo URL itself stays the same across uploads. */
+  version?: number;
   className?: string;
 }) {
   if (!hasLogo) return <ClubMonogram name={name} className={className} />;
@@ -23,7 +26,7 @@ export default function ClubAvatar({
       )}
     >
       <Image
-        src={`/api/media/clubs/${id}`}
+        src={`/api/media/clubs/${id}${version ? `?v=${version}` : ""}`}
         alt={`${name} logo`}
         fill
         unoptimized

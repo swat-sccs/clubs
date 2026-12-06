@@ -23,6 +23,8 @@ import {
 export type ClubLogoState = {
   error: string | null;
   uploaded: boolean;
+  /** Changes on every successful upload so the client can refetch the logo. */
+  version?: number;
 };
 
 class ConcurrentClubUpdateError extends Error {}
@@ -115,7 +117,7 @@ export async function updateClubLogo(
   revalidatePath("/match");
   revalidatePath("/my-clubs");
   revalidatePath("/posts/[postId]", "page");
-  return { error: null, uploaded: true };
+  return { error: null, uploaded: true, version: Date.now() };
 }
 
 export async function updateClub(
