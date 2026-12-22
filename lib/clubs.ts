@@ -45,21 +45,31 @@ export type ClubStats = {
   sizeCounts: ReadonlyMap<ClubSize, number>;
 };
 
+/** Clubs per known tag; tags outside the taxonomy are ignored. */
+export function countTags(
+  clubs: readonly { tags: readonly string[] }[],
+): Map<Tag, number> {
+  const counts = new Map<Tag, number>(TAGS.map((tag) => [tag, 0]));
+  for (const { tags } of clubs) {
+    for (const tag of tags) {
+      const count = counts.get(tag as Tag);
+      if (count !== undefined) counts.set(tag as Tag, count + 1);
+    }
+  }
+  return counts;
+}
+
 export function buildClubStats(clubs: readonly Club[]): ClubStats {
-  const tagCounts = new Map<Tag, number>(TAGS.map((tag) => [tag, 0]));
   const sizeCounts = new Map<ClubSize, number>(
     CLUB_SIZES.map((size) => [size, 0])
   );
 
   for (const club of clubs) {
-    for (const tag of club.tags) {
-      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-    }
     sizeCounts.set(club.size, (sizeCounts.get(club.size) ?? 0) + 1);
   }
 
   return {
-    tagCounts,
+    tagCounts: countTags(clubs),
     sizeCounts,
   };
 }

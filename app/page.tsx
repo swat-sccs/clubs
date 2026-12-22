@@ -2,8 +2,7 @@ import Link from "next/link";
 import HeroNetwork from "@/components/HeroNetwork";
 import WordRoll from "@/components/WordRoll";
 import { CROWD } from "@/components/crowd";
-import { buildClubStats } from "@/lib/clubs";
-import { getClubs } from "@/lib/data";
+import { getLandingStats } from "@/lib/data";
 
 // Club counts come from Postgres, so this page renders per request.
 export const dynamic = "force-dynamic";
@@ -34,15 +33,16 @@ function SectionLabel({ label }: { label: string }) {
 }
 
 export default async function Home() {
-  const clubs = await getClubs();
-  const { tagCounts } = buildClubStats(clubs);
-  const tagIndex = Array.from(tagCounts)
+  // Null while the database is unreachable: the copy still renders, and the
+  // parts that need counts are left out.
+  const stats = await getLandingStats();
+  const tagIndex = Array.from(stats?.tagCounts ?? [])
     .sort((a, b) => b[1] - a[1])
     .slice(0, 14);
   const crowdNodes = CROWD.map(({ label, tag }) => ({
     label,
     tag,
-    count: tagCounts.get(tag) ?? 0,
+    count: stats?.tagCounts.get(tag) ?? 0,
   })).filter(({ count }) => count > 0);
 
   return (
@@ -52,7 +52,8 @@ export default async function Home() {
         <div className="mx-auto grid min-h-[calc(100svh-4rem)] w-full max-w-[88rem] grid-cols-1 content-center gap-x-12 gap-y-14 px-4 py-10 sm:px-6 md:min-h-[calc(100svh-4.5rem)] md:py-12 lg:grid-cols-[minmax(20rem,1fr)_36rem] lg:px-8">
           <div className="max-w-[46rem]">
             <p className="animate-fade-rise text-[0.8rem] font-semibold tracking-[0.18em] text-foreground uppercase">
-              Swarthmore College · {clubs.length} student organizations
+              Swarthmore College ·{" "}
+              {stats && `${stats.clubCount} `}student organizations
             </p>
 
             <h1 className="display-wonk mt-6 animate-fade-rise font-heading text-[clamp(4rem,9vw,8rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-foreground animation-delay-100">
@@ -64,9 +65,11 @@ export default async function Home() {
               filterable, and bookmarkable. The Activities Fair, open all year.
             </p>
 
-            <p className="mt-8 flex max-w-xl animate-fade-rise flex-wrap gap-x-3 gap-y-1 border-y border-border py-2.5 text-[0.85rem] font-medium tracking-[0.14em] text-muted-foreground uppercase animation-delay-300 tabular-nums">
-              <span>{clubs.length} clubs</span>
-            </p>
+            {stats && (
+              <p className="mt-8 flex max-w-xl animate-fade-rise flex-wrap gap-x-3 gap-y-1 border-y border-border py-2.5 text-[0.85rem] font-medium tracking-[0.14em] text-muted-foreground uppercase animation-delay-300 tabular-nums">
+                <span>{stats.clubCount} clubs</span>
+              </p>
+            )}
 
             <div className="mt-9 flex animate-fade-rise flex-col gap-3 animation-delay-300 sm:flex-row sm:items-center">
               <Link
@@ -85,17 +88,19 @@ export default async function Home() {
           </div>
 
           {/* The campus web, breathing */}
-          <aside className="animate-fade-rise animation-delay-300 lg:self-center">
-            <figure>
-              <HeroNetwork
-                nodes={crowdNodes}
-                className="aspect-square w-full touch-none"
-              />
-              <figcaption className="mt-2 text-center font-heading text-lg italic text-foreground/75">
-                Somewhere in here, your people.
-              </figcaption>
-            </figure>
-          </aside>
+          {crowdNodes.length > 0 && (
+            <aside className="animate-fade-rise animation-delay-300 lg:self-center">
+              <figure>
+                <HeroNetwork
+                  nodes={crowdNodes}
+                  className="aspect-square w-full touch-none"
+                />
+                <figcaption className="mt-2 text-center font-heading text-lg italic text-foreground/75">
+                  Somewhere in here, your people.
+                </figcaption>
+              </figure>
+            </aside>
+          )}
         </div>
       </section>
 
