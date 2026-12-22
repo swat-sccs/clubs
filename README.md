@@ -23,7 +23,8 @@ Built and run by [SCCS](https://sccs.swarthmore.edu). Live at
   review queue, club assignments and visibility, and view users, but cannot
   change admin roles or see the audit log.
 - Administrators can look up any current student and give them access to a
-  club, even before that student has ever signed in.
+  club, even before that student has ever signed in. The admin overview shows
+  how many current students there are in each class year.
 - `/match` takes a free-text description of what you're into and ranks clubs
   by cosine similarity between your text and each club's profile, embedded
   with `gte-modernbert-base` on SCCS's TEI server.
@@ -58,7 +59,7 @@ To turn it on:
    (Cygnet's README covers creating it).
 3. Set `REGISTRY_URL=https://cygnet.sccs.swarthmore.edu` and redeploy.
 
-Without `REGISTRY_URL` the form does not appear and everything else works as
+Without `REGISTRY_URL` the form and the head count do not appear and everything else works as
 before.
 
 ## Development
