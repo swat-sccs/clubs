@@ -2,6 +2,7 @@ import { Prisma, type Club as ClubRow } from "@prisma/client";
 import { prisma } from "./db";
 import {
   CLUB_SIZES,
+  countTags,
   type Club,
 } from "./clubs";
 import { TAGS, type Tag } from "./tags";
@@ -87,6 +88,29 @@ export async function getClubs(): Promise<Club[]> {
     orderBy: { position: "asc" },
   });
   return rows.map(toClub);
+}
+
+export type LandingStats = {
+  clubCount: number;
+  tagCounts: ReadonlyMap<Tag, number>;
+};
+
+/**
+ * Club and tag counts for the landing page, or null when the database is
+ * unreachable. The page is mostly static copy, so it renders without the
+ * counts instead of failing.
+ */
+export async function getLandingStats(): Promise<LandingStats | null> {
+  try {
+    const rows = await prisma.club.findMany({
+      where: publicClubVisibilityWhere(),
+      select: { tags: true },
+    });
+    return { clubCount: rows.length, tagCounts: countTags(rows) };
+  } catch (error) {
+    console.error("Unable to load landing page club counts", error);
+    return null;
+  }
 }
 
 export async function getClubBySlug(
