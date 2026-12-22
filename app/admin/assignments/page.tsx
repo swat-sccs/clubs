@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { isClubPublic } from "@/lib/data";
 import { formatCampusDate } from "@/lib/events";
+import { registryEnabled } from "@/lib/registry";
 
 export const dynamic = "force-dynamic";
 const PAGE_SIZE = 20;
@@ -68,6 +69,10 @@ export default async function AdminAssignmentsPage(
           grantedAt: true,
         },
       },
+      accessInvites: {
+        orderBy: { createdAt: "asc" },
+        select: { id: true, name: true, role: true, createdAt: true },
+      },
     },
   });
 
@@ -75,6 +80,7 @@ export default async function AdminAssignmentsPage(
     <main className="mx-auto h-[calc(100dvh-5rem)] w-full max-w-7xl overflow-hidden px-4 pb-4 pt-4 sm:h-[calc(100dvh-6rem)] sm:px-6 lg:px-8">
       <AdminClubAssignmentsPanel
         initialTab={initialTab}
+        canAddStudents={registryEnabled()}
         initialQuery={query}
         resultLabel={
           clubCount === 0
@@ -91,6 +97,10 @@ export default async function AdminAssignmentsPage(
           users: club.editors.map((editor) => ({
             ...editor,
             grantedAtLabel: formatCampusDate(editor.grantedAt),
+          })),
+          invites: club.accessInvites.map(({ createdAt, ...invite }) => ({
+            ...invite,
+            invitedAtLabel: formatCampusDate(createdAt),
           })),
         }))}
       />

@@ -79,6 +79,7 @@ model Club {
 
   embedding       ClubEmbedding?
   editors         ClubEditor[]
+  accessInvites   ClubAccessInvite[]
   claimRequests   ClubClaimRequest[]
   creationRequest ClubCreationRequest?
   auditLogs       ClubAuditLog[]
@@ -163,6 +164,27 @@ model ClubEditor {
 
   @@unique([clubId, userId])
   @@index([userId])
+}
+
+// Access an administrator gave to a student who has not signed in yet. It
+// becomes a ClubEditor row at their first sign-in, matched by the Swarthmore
+// address on their SCCS account.
+model ClubAccessInvite {
+  id     String @id @default(cuid())
+  clubId String
+  // Lowercase Swarthmore uid, which is not the student's SCCS username.
+  studentUid String
+  name       String
+  role       ClubAccessRole @default(EDITOR)
+
+  invitedById String
+  invitedBy   String?
+  createdAt   DateTime @default(now())
+
+  club Club @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([clubId, studentUid])
+  @@index([studentUid])
 }
 
 model ClubCreationRequest {

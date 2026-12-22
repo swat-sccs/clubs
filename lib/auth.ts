@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import Keycloak from "next-auth/providers/keycloak";
 import type { JWT } from "@auth/core/jwt";
+import { redeemAccessInvites } from "@/lib/club-access";
 import { prisma } from "@/lib/db";
 import { userIdentityKey } from "@/lib/user-identity";
 
@@ -244,6 +245,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             getEmail(account?.access_token, profile) ??
             (typeof user.email === "string" ? user.email : null),
           directoryAdmin: isDirectoryAdmin(groups),
+        });
+        await redeemAccessInvites({
+          id,
+          username,
+          name:
+            getFullName(account?.access_token, profile) ??
+            (typeof user.name === "string" ? user.name : null),
+          // Only the address asserted by Keycloak can redeem an invite.
+          email: getEmail(account?.access_token, profile),
         });
       } catch (error) {
         // User-directory bookkeeping must not make Keycloak unavailable as an
