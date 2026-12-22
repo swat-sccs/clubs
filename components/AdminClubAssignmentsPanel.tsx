@@ -11,6 +11,11 @@ import {
 } from "@/app/admin/assignments/actions";
 import type { AccessActionState } from "@/app/admin/assignments/actions";
 import AdminAssignmentSearch from "@/components/AdminAssignmentSearch";
+import {
+  AddStudentForm,
+  PendingInvites,
+  type PendingInvite,
+} from "@/components/ClubStudentAccess";
 
 const initialAccessActionState: AccessActionState = {
   error: null,
@@ -33,6 +38,7 @@ export type AssignmentClub = {
   name: string;
   visibility: "Hidden" | "Public";
   users: AssignedUser[];
+  invites: PendingInvite[];
 };
 
 function assignmentsHref(query: string, page: number) {
@@ -202,7 +208,13 @@ function VisibilityForm({ club }: { club: AssignmentClub }) {
   );
 }
 
-function AccessSection({ club }: { club: AssignmentClub }) {
+function AccessSection({
+  club,
+  canAddStudents,
+}: {
+  club: AssignmentClub;
+  canAddStudents: boolean;
+}) {
   return (
     <section className="h-full overflow-y-auto bg-card p-5 sm:p-6">
       <div className="flex items-center gap-2">
@@ -214,6 +226,9 @@ function AccessSection({ club }: { club: AssignmentClub }) {
       <p className="mt-1 text-sm text-muted-foreground">
         Owners and editors can both update this club page.
       </p>
+
+      {canAddStudents && <AddStudentForm key={club.id} clubId={club.id} />}
+      <PendingInvites invites={club.invites} />
 
       {club.users.length === 0 ? (
         <p className="mt-4 rounded-xl border border-dashed border-border p-5 text-muted-foreground">
@@ -266,6 +281,7 @@ export default function AdminClubAssignmentsPanel({
   currentPage,
   totalPages,
   initialTab,
+  canAddStudents,
 }: {
   clubs: AssignmentClub[];
   initialQuery: string;
@@ -273,6 +289,7 @@ export default function AdminClubAssignmentsPanel({
   currentPage: number;
   totalPages: number;
   initialTab: PanelTab;
+  canAddStudents: boolean;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedClubSnapshot, setSelectedClubSnapshot] =
@@ -499,7 +516,10 @@ export default function AdminClubAssignmentsPanel({
               aria-labelledby="club-users-tab"
               className={activeTab === "users" ? "min-h-0 flex-1" : "hidden"}
             >
-              <AccessSection club={selectedClub} />
+              <AccessSection
+                club={selectedClub}
+                canAddStudents={canAddStudents}
+              />
             </div>
           </aside>
         </>

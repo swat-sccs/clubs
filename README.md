@@ -22,6 +22,8 @@ Built and run by [SCCS](https://sccs.swarthmore.edu). Live at
   group, or an app grant from Admin → Users) and OSE Admins, who can work the
   review queue, club assignments and visibility, and view users, but cannot
   change admin roles or see the audit log.
+- Administrators can look up any current student and give them access to a
+  club, even before that student has ever signed in.
 - `/match` takes a free-text description of what you're into and ranks clubs
   by cosine similarity between your text and each club's profile, embedded
   with `gte-modernbert-base` on SCCS's TEI server.
@@ -36,6 +38,28 @@ package management. Runs with Docker Compose.
 The club table is seeded once from `lib/clubs.json` on first boot against an
 empty database, then the database is the source of truth. Deploys never
 re-seed over user submissions.
+
+## Student registry
+
+Current students come from [Cygnet](https://github.com/swat-sccs/cygnet), which
+reads the college's records. Clubs asks Cygnet when an administrator searches
+and keeps no copy of the student list. Only a student who is given access is
+stored: their name, uid and role, next to the club.
+
+Someone who has signed in before gets access right away. Anyone else gets an
+invite, which turns into access the first time they sign in with the matching
+`@swarthmore.edu` address. SCCS usernames are chosen by students and often
+differ from the college one, so the address is what connects the two.
+
+To turn it on:
+
+1. In Keycloak, on the clubs client, enable "Service accounts roles".
+2. Assign that service account the `registry-reader` role of Cygnet's client
+   (Cygnet's README covers creating it).
+3. Set `REGISTRY_URL=https://cygnet.sccs.swarthmore.edu` and redeploy.
+
+Without `REGISTRY_URL` the form does not appear and everything else works as
+before.
 
 ## Development
 
@@ -75,6 +99,8 @@ Migrations run automatically on deploy.
 | `components/`         | UI, including the filter rail (`Navbar`) and `ClubsExplorer`                   |
 | `lib/clubs.ts`        | Club types, profile constants, search index builders                           |
 | `lib/data.ts`         | Database reads                                                                 |
+| `lib/registry.ts`     | Client for Cygnet's student registry                                           |
+| `lib/club-access.ts`  | Granting students access to clubs, and redeeming invites                       |
 | `app/admin/requests/` | Admin review queue and moderation actions                                      |
 | `prisma/`             | Schema and migrations                                                          |
 | `lib/clubs.json`      | The original scraped directory, now just seed data                             |

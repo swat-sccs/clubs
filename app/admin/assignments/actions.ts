@@ -3,7 +3,19 @@
 import { ClubAccessRole } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/authorization";
+import { grantStudentAccess } from "@/lib/club-access";
 import { prisma } from "@/lib/db";
+import {
+  assertRateLimit,
+  RateLimitError,
+  requestRateLimitIdentifier,
+} from "@/lib/rate-limit";
+import {
+  findStudent,
+  registryEnabled,
+  searchStudents,
+  type RegistryStudent,
+} from "@/lib/registry";
 
 export type AccessActionState = {
   error: string | null;
@@ -196,4 +208,126 @@ export async function revokeClubAccess(
   if (!result) return { error: "That assignment no longer exists.", message: null };
   refreshAccessPages(result.slug);
   return { error: null, message: `${result.label}'s access was revoked.` };
+}
+
+export type StudentSearchState = {
+  students: RegistryStudent[];
+  error: string | null;
+};
+
+const REGISTRY_DOWN =
+  "The student registry isn't responding. Try again in a moment.";
+
+export async function searchRegistryStudents(
+  query: string,
+): Promise<StudentSearchState> {
+  const session = await requireAdmin("/admin/assignments");
+  const term = typeof query === "string" ? query.trim().slice(0, 100) : "";
+  if (term.length < 2 || !registryEnabled()) return { students: [], error: null };
+  try {
+    await assertRateLimit({
+      action: "registry-search",
+      identifier: await requestRateLimitIdentifier(session.user.id),
+      limit: 60,
+      windowMs: 60_000,
+    });
+    return { students: await searchStudents(term), error: null };
+  } catch (error) {
+    if (error instanceof RateLimitError) {
+      return { students: [], error: "Too many searches. Wait a minute." };
+    }
+    console.error("Student registry search failed", error);
+    return { students: [], error: REGISTRY_DOWN };
+  }
+}
+
+export async function grantClubAccess(
+  _previous: AccessActionState,
+  formData: FormData,
+): Promise<AccessActionState> {
+  const session = await requireAdmin("/admin/assignments");
+  const clubId = value(formData, "clubId");
+  const uid = value(formData, "studentUid");
+  const role = String(formData.get("role") ?? "");
+  if (
+    !clubId ||
+    !uid ||
+    (role !== ClubAccessRole.OWNER && role !== ClubAccessRole.EDITOR)
+  ) {
+    return { error: "Pick a student from the list first.", message: null };
+  }
+
+  // The name and enrollment come from the registry, never from the form.
+  let student: RegistryStudent | null;
+  try {
+    student = await findStudent(uid);
+  } catch (error) {
+    console.error("Student registry lookup failed", error);
+    return { error: REGISTRY_DOWN, message: null };
+  }
+  if (!student) {
+    return { error: "That student is not in the registry.", message: null };
+  }
+
+  const result = await grantStudentAccess({
+    clubId,
+    student,
+    role,
+    actor: {
+      id: session.user.id,
+      name: session.user.name ?? null,
+      email: session.user.email ?? null,
+    },
+  });
+  if (result.status === "missing-club") {
+    return { error: "That club no longer exists.", message: null };
+  }
+  refreshVisibilityPages(result.slug);
+  return {
+    error: null,
+    message: {
+      granted: `${student.name} now has access.`,
+      invited: `${student.name} will get access when they first sign in.`,
+      exists: `${student.name} already has access or an invite.`,
+    }[result.status],
+  };
+}
+
+export async function revokeClubInvite(
+  _previous: AccessActionState,
+  formData: FormData,
+): Promise<AccessActionState> {
+  const session = await requireAdmin("/admin/assignments");
+  const inviteId = value(formData, "inviteId");
+  if (!inviteId) return { error: "Invalid invite.", message: null };
+
+  const result = await prisma.$transaction(async (tx) => {
+    const invite = await tx.clubAccessInvite.findUnique({
+      where: { id: inviteId },
+      include: { club: { select: { name: true, slug: true } } },
+    });
+    if (!invite) return null;
+    const removed = await tx.clubAccessInvite.deleteMany({
+      where: { id: invite.id },
+    });
+    if (removed.count === 0) return null;
+    await tx.clubAuditLog.create({
+      data: {
+        clubId: invite.clubId,
+        clubName: invite.club.name,
+        action: "INVITE_REVOKED",
+        actorId: session.user.id,
+        actor: actorLabel(session),
+        actorEmail: session.user.email,
+        summary: `Withdrew the ${invite.role.toLowerCase()} invite for ${invite.name}.`,
+      },
+    });
+    return { slug: invite.club.slug, name: invite.name };
+  });
+
+  if (!result) {
+    return { error: "That invite was already used or withdrawn.", message: null };
+  }
+  refreshAccessPages(result.slug);
+  return { error: null, message: `${result.name}'s invite was withdrawn.` };
 }
