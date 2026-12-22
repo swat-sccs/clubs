@@ -57,6 +57,9 @@ function hidePreviewChrome(event: React.SyntheticEvent<HTMLIFrameElement>) {
     }
     const style = previewDocument.createElement("style");
     style.id = "admin-preview-style";
+    // The preview page's security policy only accepts styles carrying its nonce.
+    style.nonce =
+      previewDocument.querySelector<HTMLScriptElement>("script[nonce]")?.nonce ?? "";
     style.textContent = `
       body > header,
       body > footer {
