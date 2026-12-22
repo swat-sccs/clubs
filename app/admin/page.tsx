@@ -1,5 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import AdminAnalyticsCharts from "@/components/AdminAnalyticsCharts";
+import StudentRegistrySummary, {
+  StudentRegistrySummarySkeleton,
+} from "@/components/StudentRegistrySummary";
 import {
   getAdminAnalytics,
   type AnalyticsRange,
@@ -8,6 +12,7 @@ import { requireAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { publicClubVisibilityWhere } from "@/lib/data";
 import { formatCampusDateTime } from "@/lib/events";
+import { registryEnabled } from "@/lib/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -74,6 +79,12 @@ export default async function AdminPage(props: PageProps<"/admin">) {
       </div>
 
       <AdminAnalyticsCharts analytics={analytics} />
+
+      {registryEnabled() && (
+        <Suspense fallback={<StudentRegistrySummarySkeleton />}>
+          <StudentRegistrySummary />
+        </Suspense>
+      )}
 
       {canViewActivity && (
         <section className="mt-10 rounded-2xl border border-border bg-card p-6">
