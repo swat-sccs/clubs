@@ -1,6 +1,6 @@
 import "server-only";
 
-import { isLikelyEmail } from "@/lib/contact";
+import { isLikelyEmail, isLikelyWebsite } from "@/lib/contact";
 import {
   CLUB_SIZES,
   type Club,
@@ -56,8 +56,11 @@ export function parseClubFormData(
   if (email.value && !isLikelyEmail(email.value)) {
     return { data: null, error: "That email address does not look valid." };
   }
-  if (website.value && /\s/.test(website.value)) {
-    return { data: null, error: "Website should be a URL, without spaces." };
+  if (website.value && !isLikelyWebsite(website.value)) {
+    return {
+      data: null,
+      error: "Website should be a link, like https://example.com.",
+    };
   }
 
   return {
