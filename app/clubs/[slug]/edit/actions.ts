@@ -7,6 +7,7 @@ import type { ClubFormState } from "@/app/clubs/new/actions";
 import { requireClubEditor } from "@/lib/authorization";
 import { parseClubFormData } from "@/lib/club-form";
 import { prisma } from "@/lib/db";
+import { equalsIgnoringCase } from "@/lib/db-filters";
 import { moderatePostImage, moderatePostText } from "@/lib/post-moderation";
 import {
   assertRateLimit,
@@ -168,7 +169,7 @@ export async function updateClub(
   const duplicate = await prisma.club.findFirst({
     where: {
       id: { not: club.id },
-      name: { equals: parsed.data.name, mode: "insensitive" },
+      name: equalsIgnoringCase(parsed.data.name),
     },
     select: { id: true },
   });

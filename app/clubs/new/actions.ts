@@ -10,6 +10,7 @@ import {
   normalizeClubName,
 } from "@/lib/club-name-similarity";
 import { prisma } from "@/lib/db";
+import { equalsIgnoringCase } from "@/lib/db-filters";
 import {
   assertRateLimit,
   RateLimitError,
@@ -60,7 +61,7 @@ export async function createClubRequest(
     prisma.clubCreationRequest.findFirst({
       where: {
         status: "PENDING",
-        name: { equals: parsed.data.name, mode: "insensitive" },
+        name: equalsIgnoringCase(parsed.data.name),
       },
       select: { id: true },
     }),
