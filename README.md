@@ -54,10 +54,13 @@ differ from the college one, so the address is what connects the two.
 
 To turn it on:
 
-1. In Keycloak, on the clubs client, enable "Service accounts roles".
-2. Assign that service account the `registry-reader` role of Cygnet's client
+1. In Keycloak, make sure that people cannot change their own email address: it
+   decides who receives an invite. The address must come from the SCCS directory
+   and be read-only for users.
+2. On the clubs client, enable "Service accounts roles".
+3. Assign that service account the `registry-reader` role of Cygnet's client
    (Cygnet's README covers creating it).
-3. Set `REGISTRY_URL=https://cygnet.sccs.swarthmore.edu` and redeploy.
+4. Set `REGISTRY_URL=https://cygnet.sccs.swarthmore.edu` and redeploy.
 
 Without `REGISTRY_URL` the form and the head count do not appear and everything else works as
 before.

@@ -21,6 +21,12 @@ export default function PrivacyPage() {
             submissions, posts, follows, moderation decisions, and an audit
             history of administrative and editor actions.
           </p>
+          <p className="mt-2">
+            Administrators can give a student access to a club before that
+            student has signed in. We then store the student&apos;s name,
+            Swarthmore username, and role. The audit history keeps the name
+            and username even if the invitation is withdrawn.
+          </p>
         </section>
         <section>
           <h2 className="font-heading text-xl font-semibold text-foreground">RSVPs and rate limits</h2>
