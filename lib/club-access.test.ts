@@ -71,6 +71,20 @@ describe.skipIf(!databaseReady)("student access to clubs", () => {
     expect(await audit()).toEqual(["ACCESS_GRANTED"]);
   });
 
+  test("an underscore in a uid does not match another student's address", async () => {
+    await prisma.appUser.create({ data: account });
+
+    const result = await grantStudentAccess({
+      clubId,
+      student: { ...student, uid: "registry_access-test1" },
+      role: "OWNER",
+      actor,
+    });
+
+    expect(result.status).toBe("invited");
+    expect(await editors()).toEqual([]);
+  });
+
   test("anyone else is invited and gets access at their first sign-in", async () => {
     const result = await grantStudentAccess({ clubId, student, role: "EDITOR", actor });
     expect(result.status).toBe("invited");

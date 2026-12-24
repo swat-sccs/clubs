@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
+import { equalsIgnoringCase } from "@/lib/db-filters";
 import { postTextHash } from "@/lib/post-moderation";
 import { uniquifySlug } from "@/lib/slug";
 
@@ -91,7 +92,7 @@ export async function moderateCreationRequest(formData: FormData) {
         where: { id: requestId },
       });
       const duplicate = await tx.club.findFirst({
-        where: { name: { equals: request.name, mode: "insensitive" } },
+        where: { name: equalsIgnoringCase(request.name) },
         select: { id: true },
       });
       if (duplicate) throw new Error("DUPLICATE_CLUB");

@@ -1,5 +1,6 @@
 import { ClubAccessRole, type Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import { equalsIgnoringCase } from "@/lib/db-filters";
 import type { RegistryStudent } from "@/lib/registry";
 import { studentEmail, studentUid } from "@/lib/user-identity";
 
@@ -35,7 +36,7 @@ export async function grantStudentAccess({
     if (!club) return { status: "missing-club" };
 
     const user = await tx.appUser.findFirst({
-      where: { email: { equals: studentEmail(uid), mode: "insensitive" } },
+      where: { email: equalsIgnoringCase(studentEmail(uid)) },
       orderBy: { lastSignedInAt: "desc" },
     });
 
