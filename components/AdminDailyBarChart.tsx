@@ -57,6 +57,7 @@ export default function AdminDailyBarChart({
             return (
               <span
                 key={point.date}
+                role="img"
                 tabIndex={0}
                 aria-label={`${point.label}: ${count} ${noun}${count === 1 ? "" : "s"}`}
                 onMouseEnter={() => setActiveDate(point.date)}
