@@ -82,6 +82,19 @@ describe("student registry client", () => {
     expect(issued).toBe(2);
   });
 
+  test("tells a missing role apart from an outage", async () => {
+    respond = (call) =>
+      isTokenCall(call)
+        ? json({ access_token: "t1", expires_in: 300 })
+        : json({}, status);
+    const { registryErrorMessage, searchStudents } = await registry();
+
+    let status = 403;
+    expect(registryErrorMessage(await searchStudents("test").catch((e) => e))).toContain("role");
+    status = 503;
+    expect(registryErrorMessage(await searchStudents("test").catch((e) => e))).toContain("responding");
+  });
+
   test("an unknown or hidden student resolves to null", async () => {
     respond = (call) =>
       isTokenCall(call)
