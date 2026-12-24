@@ -37,6 +37,24 @@ describe("club name similarity", () => {
     ).toEqual([]);
   });
 
+  test("does not match on the words most club names share", () => {
+    const clubs = [
+      { name: "Bowling Club" },
+      { name: "Swing Club" },
+      { name: "Boxing Club" },
+      { name: "Swarthmore Chinese Society" },
+      { name: "Swarthmore College Chinese Journal" },
+    ];
+    for (const name of [
+      "Test Juggling Club",
+      "Swarthmore Juggling Collective",
+      "Stamp Collecting Club",
+      "Swarthmore Origami Society",
+    ]) {
+      expect(findSimilarClubNames(name, clubs)).toEqual([]);
+    }
+  });
+
   test("allows partial names and misspellings", () => {
     const clubs = [
       { name: "Swarthmore Debate Society", slug: "debate" },
@@ -49,6 +67,25 @@ describe("club name similarity", () => {
     expect(
       findSimilarClubNames("robotcs", clubs).map((club) => club.slug),
     ).toContain("robotics");
+  });
+
+  test("still finds a club under a slightly different name", () => {
+    const clubs = [
+      { name: "Chess Club" },
+      { name: "Swarthmore Printmaking Society" },
+      { name: "Swarthmore Pre-Law Society (SPLS)" },
+      { name: "Swarthmore K-Pop Club" },
+      { name: "Swarthmore College Computer Society (SCCS)" },
+    ];
+    for (const [typed, expected] of [
+      ["Swat Chess", "Chess Club"],
+      ["Print making", "Swarthmore Printmaking Society"],
+      ["Prelaw Society", "Swarthmore Pre-Law Society (SPLS)"],
+      ["K-pop dance club", "Swarthmore K-Pop Club"],
+      ["Computing Society", "Swarthmore College Computer Society (SCCS)"],
+    ]) {
+      expect(findSimilarClubNames(typed, clubs)[0]?.name).toBe(expected);
+    }
   });
 
   test("returns the closest existing clubs first", () => {
