@@ -18,6 +18,20 @@ export type RegistrySummary = {
   other: number;
 };
 
+export class RegistryError extends Error {
+  constructor(public readonly status: number) {
+    super(`Registry returned ${status}`);
+    this.name = "RegistryError";
+  }
+}
+
+/** What to tell an administrator when a registry call failed. */
+export function registryErrorMessage(error: unknown) {
+  return error instanceof RegistryError && error.status === 403
+    ? "Swat Clubs doesn't have access to the student registry. Ask SCCS to check its Keycloak role."
+    : "The student registry isn't responding. Try again in a moment.";
+}
+
 export function registryEnabled() {
   return Boolean(process.env.REGISTRY_URL);
 }
@@ -70,7 +84,11 @@ function serviceToken(): Promise<string> {
   return pendingToken;
 }
 
-async function callRegistry(path: string, body?: unknown): Promise<unknown> {
+async function callRegistry(
+  path: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<unknown> {
   const base = process.env.REGISTRY_URL;
   if (!base) throw new Error("REGISTRY_URL is not configured");
   const send = async () =>
@@ -82,7 +100,10 @@ async function callRegistry(path: string, body?: unknown): Promise<unknown> {
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.any([
+        AbortSignal.timeout(TIMEOUT_MS),
+        ...(signal ? [signal] : []),
+      ]),
     });
 
   let response = await send();
@@ -91,7 +112,7 @@ async function callRegistry(path: string, body?: unknown): Promise<unknown> {
     token = null;
     response = await send();
   }
-  if (!response.ok) throw new Error(`Registry returned ${response.status}`);
+  if (!response.ok) throw new RegistryError(response.status);
   return response.json();
 }
 
@@ -114,9 +135,11 @@ function studentsFrom(body: unknown): RegistryStudent[] {
 
 export async function searchStudents(
   query: string,
-  limit = 8,
+  { limit = 8, signal }: { limit?: number; signal?: AbortSignal } = {},
 ): Promise<RegistryStudent[]> {
-  return studentsFrom(await callRegistry("students/search", { query, limit }));
+  return studentsFrom(
+    await callRegistry("students/search", { query, limit }, signal),
+  );
 }
 
 /** One current student by uid, or null if unknown or hidden. */

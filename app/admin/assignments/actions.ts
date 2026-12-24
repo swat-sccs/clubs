@@ -6,14 +6,8 @@ import { requireAdmin } from "@/lib/authorization";
 import { grantStudentAccess } from "@/lib/club-access";
 import { prisma } from "@/lib/db";
 import {
-  assertRateLimit,
-  RateLimitError,
-  requestRateLimitIdentifier,
-} from "@/lib/rate-limit";
-import {
   findStudent,
-  registryEnabled,
-  searchStudents,
+  registryErrorMessage,
   type RegistryStudent,
 } from "@/lib/registry";
 
@@ -210,37 +204,6 @@ export async function revokeClubAccess(
   return { error: null, message: `${result.label}'s access was revoked.` };
 }
 
-export type StudentSearchState = {
-  students: RegistryStudent[];
-  error: string | null;
-};
-
-const REGISTRY_DOWN =
-  "The student registry isn't responding. Try again in a moment.";
-
-export async function searchRegistryStudents(
-  query: string,
-): Promise<StudentSearchState> {
-  const session = await requireAdmin("/admin/assignments");
-  const term = typeof query === "string" ? query.trim().slice(0, 100) : "";
-  if (term.length < 2 || !registryEnabled()) return { students: [], error: null };
-  try {
-    await assertRateLimit({
-      action: "registry-search",
-      identifier: await requestRateLimitIdentifier(session.user.id),
-      limit: 60,
-      windowMs: 60_000,
-    });
-    return { students: await searchStudents(term), error: null };
-  } catch (error) {
-    if (error instanceof RateLimitError) {
-      return { students: [], error: "Too many searches. Wait a minute." };
-    }
-    console.error("Student registry search failed", error);
-    return { students: [], error: REGISTRY_DOWN };
-  }
-}
-
 export async function grantClubAccess(
   _previous: AccessActionState,
   formData: FormData,
@@ -263,7 +226,7 @@ export async function grantClubAccess(
     student = await findStudent(uid);
   } catch (error) {
     console.error("Student registry lookup failed", error);
-    return { error: REGISTRY_DOWN, message: null };
+    return { error: registryErrorMessage(error), message: null };
   }
   if (!student) {
     return { error: "That student is not in the registry.", message: null };

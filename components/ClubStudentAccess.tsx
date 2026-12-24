@@ -4,16 +4,30 @@ import { useActionState, useEffect, useState } from "react";
 import {
   grantClubAccess,
   revokeClubInvite,
-  searchRegistryStudents,
 } from "@/app/admin/assignments/actions";
-import type {
-  AccessActionState,
-  StudentSearchState,
-} from "@/app/admin/assignments/actions";
+import type { AccessActionState } from "@/app/admin/assignments/actions";
+import type { RegistryStudent } from "@/lib/registry";
 
 const SEARCH_DEBOUNCE_MS = 300;
+
+type StudentSearchState = { students: RegistryStudent[]; error: string | null };
+
 const initialState: AccessActionState = { error: null, message: null };
 const noResults: StudentSearchState = { students: [], error: null };
+
+async function searchStudents(
+  query: string,
+  signal: AbortSignal,
+): Promise<StudentSearchState> {
+  const response = await fetch("/api/admin/students/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+    signal,
+  });
+  if (!response.ok) throw new Error(`Search failed (${response.status})`);
+  return response.json();
+}
 
 export type PendingInvite = {
   id: string;
@@ -55,17 +69,17 @@ export function AddStudentForm({ clubId }: { clubId: string }) {
 
   useEffect(() => {
     if (term.length < 2) return;
-    let current = true;
+    const search = new AbortController();
     const timeout = window.setTimeout(async () => {
-      const next = await searchRegistryStudents(term).catch(() => ({
+      const next = await searchStudents(term, search.signal).catch(() => ({
         students: [],
         error: "Search failed. Try again.",
       }));
       // A slower response for an earlier query must not replace this one.
-      if (current) setResults({ ...next, query: term });
+      if (!search.signal.aborted) setResults({ ...next, query: term });
     }, SEARCH_DEBOUNCE_MS);
     return () => {
-      current = false;
+      search.abort();
       window.clearTimeout(timeout);
     };
   }, [term]);
@@ -74,7 +88,14 @@ export function AddStudentForm({ clubId }: { clubId: string }) {
   const shown = term.length >= 2 && !searching ? results : noResults;
 
   return (
-    <form action={action} className="mt-4 rounded-xl border border-border p-4">
+    <form
+      action={action}
+      // Enter in the search box has nothing to submit until there are results.
+      onSubmit={(event) => {
+        if (shown.students.length === 0) event.preventDefault();
+      }}
+      className="mt-4 rounded-xl border border-border p-4"
+    >
       <input type="hidden" name="clubId" value={clubId} />
       <label className="block text-sm font-medium text-foreground">
         Add a student
