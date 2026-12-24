@@ -141,41 +141,41 @@ export default async function PostPage(props: PageProps<"/posts/[postId]">) {
               {post.subtitle}
             </p>
 
-            <dl className="mt-6 grid gap-4 rounded-2xl bg-muted/65 p-4 text-sm sm:grid-cols-2 sm:p-5 xl:grid-cols-1">
+            <div className="mt-6 grid gap-4 rounded-2xl bg-muted/65 p-4 text-sm sm:grid-cols-2 sm:p-5 xl:grid-cols-1">
               <div className="flex min-w-0 gap-2.5">
                 <CalendarDays className="mt-0.5 size-5 shrink-0 text-sccs" />
-                <div className="min-w-0">
+                <dl className="min-w-0">
                   <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                     Date
                   </dt>
                   <dd className="mt-0.5 font-semibold break-words">
                     {formatEventDate(post.eventDate)}
                   </dd>
-                </div>
+                </dl>
               </div>
               <div className="flex min-w-0 gap-2.5">
                 <Clock3 className="mt-0.5 size-5 shrink-0 text-sccs" />
-                <div className="min-w-0">
+                <dl className="min-w-0">
                   <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                     Time
                   </dt>
                   <dd className="mt-0.5 font-semibold">
                     {formatEventTime(post.eventTime)}
                   </dd>
-                </div>
+                </dl>
               </div>
               <div className="flex min-w-0 gap-2.5 sm:col-span-2 xl:col-span-1">
                 <MapPin className="mt-0.5 size-5 shrink-0 text-sccs" />
-                <div className="min-w-0">
+                <dl className="min-w-0">
                   <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                     Location
                   </dt>
                   <dd className="mt-0.5 font-semibold break-words">
                     {post.location}
                   </dd>
-                </div>
+                </dl>
               </div>
-            </dl>
+            </div>
 
             <div className="mt-6 flex justify-end xl:justify-start">
               <RsvpButton
