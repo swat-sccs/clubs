@@ -92,10 +92,10 @@ export default function FeedPostCard({
         </div>
         <ExpandableDescription text={post.subtitle} />
 
-        <dl className="mt-2 grid gap-2.5 rounded-xl bg-muted/65 p-3 text-sm">
+        <div className="mt-2 grid gap-2.5 rounded-xl bg-muted/65 p-3 text-sm">
           <div className="flex gap-2">
             <CalendarDays className="mt-0.5 size-4 shrink-0 text-sccs" />
-            <div>
+            <dl>
               <dt className="sr-only">Date</dt>
               <dd className="font-medium">
                 <RelativeEventDate
@@ -103,23 +103,23 @@ export default function FeedPostCard({
                   initialDate={anchorDate}
                 />
               </dd>
-            </div>
+            </dl>
           </div>
           <div className="flex gap-2">
             <Clock3 className="mt-0.5 size-4 shrink-0 text-sccs" />
-            <div>
+            <dl>
               <dt className="sr-only">Time</dt>
               <dd className="font-medium">{formatEventTime(post.eventTime)}</dd>
-            </div>
+            </dl>
           </div>
           <div className="flex min-w-0 gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0 text-sccs" />
-            <div className="min-w-0">
+            <dl className="min-w-0">
               <dt className="sr-only">Location</dt>
               <dd className="truncate font-medium">{post.location}</dd>
-            </div>
+            </dl>
           </div>
-        </dl>
+        </div>
 
         <div className="mt-3 flex justify-end">
           <RsvpButton

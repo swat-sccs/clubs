@@ -305,9 +305,11 @@ export default async function AdminRequestsPage(
               <p className="mt-3 text-sm text-muted-foreground">
                 {request.tags.join(" · ")} · {request.size}
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {request.meetingInfo ? ` · ${request.meetingInfo}` : ""}
-              </p>
+              {request.meetingInfo && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {request.meetingInfo}
+                </p>
+              )}
               {(request.email || request.instagram || request.website) && (
                 <p className="mt-2 text-sm text-muted-foreground">
                   {[request.email, request.instagram, request.website]
