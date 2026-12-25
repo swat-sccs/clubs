@@ -7,6 +7,7 @@ import type { PostFormState } from "@/app/my-clubs/[slug]/posts/new/actions";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { hasOversizedImage, IMAGE_TOO_BIG } from "@/lib/image-limits";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 const INITIAL_STATE: PostFormState = { error: null };
@@ -31,6 +32,8 @@ export default function PostForm({
   post?: EditablePost;
 }) {
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
+  const [imageTooBig, setImageTooBig] = useState(false);
+  const error = imageTooBig ? IMAGE_TOO_BIG : state.error;
   const [fileName, setFileName] = useState<string | null>(null);
   const [removeImage, setRemoveImage] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -39,7 +42,15 @@ export default function PostForm({
   return (
     <form
       action={formAction}
-      onSubmit={(event) => submitWithoutReset(event, formAction)}
+      onSubmit={(event) => {
+        const tooBig = hasOversizedImage(
+          new FormData(event.currentTarget),
+          "image",
+        );
+        setImageTooBig(tooBig);
+        if (tooBig) event.preventDefault();
+        else submitWithoutReset(event, formAction);
+      }}
       className="flex flex-col gap-6"
     >
       <Field>
@@ -169,9 +180,9 @@ export default function PostForm({
         )}
       </Field>
 
-      {state.error && (
+      {error && (
         <p role="alert" className="text-sm font-medium text-destructive">
-          {state.error}
+          {error}
         </p>
       )}
 
