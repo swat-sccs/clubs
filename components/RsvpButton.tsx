@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
 import { Check, Users } from "lucide-react";
 import { rsvpToPost, type RsvpState } from "@/app/feed/actions";
+import { CONNECTION_FAILED } from "@/lib/connection";
+import { useDraftForm } from "@/lib/use-draft-form";
 import { cn } from "@/lib/utils";
 
 export default function RsvpButton({
@@ -16,11 +17,15 @@ export default function RsvpButton({
 }) {
   const initialState: RsvpState = { count, rsvped, error: null };
   const action = rsvpToPost.bind(null, postId);
-  const [state, formAction, pending] = useActionState(action, initialState);
+  const { state, formAction, submit, pending } = useDraftForm(
+    action,
+    initialState,
+    (current) => ({ ...current, error: CONNECTION_FAILED }),
+  );
 
   return (
     <div>
-      <form action={formAction}>
+      <form action={formAction} onSubmit={submit}>
         <button
           type="submit"
           disabled={pending}

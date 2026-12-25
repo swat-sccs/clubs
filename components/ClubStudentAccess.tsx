@@ -6,6 +6,7 @@ import {
   revokeClubInvite,
 } from "@/app/admin/assignments/actions";
 import type { AccessActionState } from "@/app/admin/assignments/actions";
+import { reportingFailure } from "@/lib/connection";
 import type { RegistryStudent } from "@/lib/registry";
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -58,11 +59,13 @@ export function AddStudentForm({ clubId }: { clubId: string }) {
     StudentSearchState & { query: string }
   >({ ...noResults, query: "" });
   const [state, action, pending] = useActionState(
-    async (previous: AccessActionState, formData: FormData) => {
-      const next = await grantClubAccess(previous, formData);
-      if (!next.error) setQuery("");
-      return next;
-    },
+    reportingFailure(
+      async (previous: AccessActionState, formData: FormData) => {
+        const next = await grantClubAccess(previous, formData);
+        if (!next.error) setQuery("");
+        return next;
+      },
+    ),
     initialState,
   );
   const term = query.trim();
@@ -170,7 +173,7 @@ export function AddStudentForm({ clubId }: { clubId: string }) {
 
 function PendingInviteRow({ invite }: { invite: PendingInvite }) {
   const [state, action, pending] = useActionState(
-    revokeClubInvite,
+    reportingFailure(revokeClubInvite),
     initialState,
   );
   return (

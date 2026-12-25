@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Heart } from "lucide-react";
 import { setClubFollow } from "@/app/feed/actions";
+import { CONNECTION_FAILED } from "@/lib/connection";
 import { cn } from "@/lib/utils";
 
 export default function FollowButton({
@@ -60,7 +61,13 @@ export default function FollowButton({
           const nextFollowing = !following;
           setError(null);
           startTransition(async () => {
-            const result = await setClubFollow(clubId, nextFollowing);
+            const result = await setClubFollow(clubId, nextFollowing).catch(
+              () => null,
+            );
+            if (!result) {
+              setError(CONNECTION_FAILED);
+              return;
+            }
             if (result.requiresAuth) {
               router.push(`/login?next=${encodeURIComponent(nextPath)}`);
               return;
