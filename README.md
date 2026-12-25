@@ -60,10 +60,9 @@ To turn it on:
 2. On the clubs client, enable "Service accounts roles".
 3. Assign that service account the `registry-reader` role of Cygnet's client
    (Cygnet's README covers creating it).
-4. Set `REGISTRY_URL=https://cygnet.sccs.swarthmore.edu` and redeploy.
 
-Without `REGISTRY_URL` the form and the head count do not appear and everything else works as
-before.
+`compose.yml` points `REGISTRY_URL` at Cygnet. Set it to an empty value and redeploy to turn the
+registry off: the form and the head count then do not appear and everything else works as before.
 
 ## Development
 
