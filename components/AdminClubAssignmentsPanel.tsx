@@ -16,6 +16,7 @@ import {
   PendingInvites,
   type PendingInvite,
 } from "@/components/ClubStudentAccess";
+import { reportingFailure } from "@/lib/connection";
 
 const initialAccessActionState: AccessActionState = {
   error: null,
@@ -89,7 +90,7 @@ function SubmitButton({ children }: { children: React.ReactNode }) {
 
 function RoleForm({ user }: { user: AssignedUser }) {
   const [state, action] = useActionState(
-    updateClubAccess,
+    reportingFailure(updateClubAccess),
     initialAccessActionState,
   );
   return (
@@ -125,7 +126,7 @@ function RoleForm({ user }: { user: AssignedUser }) {
 
 function RevokeForm({ user }: { user: AssignedUser }) {
   const [state, action, pending] = useActionState(
-    revokeClubAccess,
+    reportingFailure(revokeClubAccess),
     initialAccessActionState,
   );
   return (
@@ -168,7 +169,7 @@ function RevokeForm({ user }: { user: AssignedUser }) {
 
 function VisibilityForm({ club }: { club: AssignmentClub }) {
   const [state, action, pending] = useActionState(
-    updateClubVisibility,
+    reportingFailure(updateClubVisibility),
     initialAccessActionState,
   );
   const makePublic = club.visibility === "Hidden";
