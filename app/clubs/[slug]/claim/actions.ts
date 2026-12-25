@@ -3,7 +3,11 @@
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
-import { requireFullAdmin, requireUser } from "@/lib/authorization";
+import {
+  requireFullAdmin,
+  requireUser,
+  signedOutError,
+} from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import {
   assertRateLimit,
@@ -93,6 +97,9 @@ export async function submitClaimRequest(
   _previous: ClaimRequestState,
   formData: FormData,
 ): Promise<ClaimRequestState> {
+  const signedOut = await signedOutError();
+  if (signedOut) return signedOut;
+
   const session = await requireUser(`/clubs/${slug}/claim`);
   const role = String(formData.get("role") ?? "").trim();
   const explanation = String(formData.get("explanation") ?? "").trim();

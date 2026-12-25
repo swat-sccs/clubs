@@ -4,7 +4,7 @@ import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { ClubFormState } from "@/app/clubs/new/actions";
-import { requireClubEditor } from "@/lib/authorization";
+import { requireClubEditor, signedOutError } from "@/lib/authorization";
 import { parseClubFormData } from "@/lib/club-form";
 import { prisma } from "@/lib/db";
 import { equalsIgnoringCase } from "@/lib/db-filters";
@@ -126,6 +126,9 @@ export async function updateClub(
   _previous: ClubFormState,
   formData: FormData,
 ): Promise<ClubFormState> {
+  const signedOut = await signedOutError();
+  if (signedOut) return signedOut;
+
   const club = await prisma.club.findUnique({
     where: { slug },
     select: { id: true, name: true },

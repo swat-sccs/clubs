@@ -1,11 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
 import type { ClaimRequestState } from "@/app/clubs/[slug]/claim/actions";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { submitWithoutReset } from "@/lib/submit-without-reset";
+import { useDraftForm } from "@/lib/use-draft-form";
 
 const INITIAL_STATE: ClaimRequestState = { error: null };
 
@@ -17,11 +16,14 @@ export default function ClaimClubForm({
     formData: FormData,
   ) => Promise<ClaimRequestState>;
 }) {
-  const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
+  const { state, formAction, submit, pending } = useDraftForm(
+    action,
+    INITIAL_STATE,
+  );
   return (
     <form
       action={formAction}
-      onSubmit={(event) => submitWithoutReset(event, formAction)}
+      onSubmit={submit}
       className="mt-8 flex flex-col gap-6"
     >
       <Field>
