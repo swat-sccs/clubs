@@ -6,6 +6,7 @@ import {
   updateAdminRole,
   type AdminAccessState,
 } from "@/app/admin/users/actions";
+import { reportingFailure } from "@/lib/connection";
 
 const INITIAL_STATE: AdminAccessState = { error: null, message: null };
 
@@ -17,7 +18,7 @@ export default function AdminAccessForm({
   role: "user" | "ose-admin" | "admin";
 }) {
   const [state, action, pending] = useActionState(
-    updateAdminRole,
+    reportingFailure(updateAdminRole),
     INITIAL_STATE,
   );
 

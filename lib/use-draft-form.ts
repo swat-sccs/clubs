@@ -24,6 +24,11 @@ export function useDraftForm<State extends { error: string | null }>(
     formData: FormData,
   ) => Promise<Awaited<State>>,
   initialState: Awaited<State>,
+  /** What to show when the form could not be sent. */
+  onFailure: (state: Awaited<State>) => Awaited<State> = () => ({
+    ...initialState,
+    error: SEND_FAILED,
+  }),
 ) {
   const [actionState, formAction, actionPending] = useActionState(
     action,
@@ -50,7 +55,7 @@ export function useDraftForm<State extends { error: string | null }>(
       } catch (error) {
         unstable_rethrow(error); // the redirect after a successful save
         console.error(error);
-        setSubmitted({ ...initialState, error: SEND_FAILED });
+        setSubmitted(onFailure(state));
       }
     });
   }
