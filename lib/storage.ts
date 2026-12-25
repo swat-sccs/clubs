@@ -9,8 +9,7 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import sharp from "sharp";
-
-export const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+import { IMAGE_MAX_BYTES, IMAGE_TOO_BIG } from "@/lib/image-limits";
 
 function storageSetting(name: string, developmentFallback: string) {
   const value = process.env[name]?.trim();
@@ -99,7 +98,7 @@ export async function validateImage(
     return { image: null, error: null };
   }
   if (value.size > IMAGE_MAX_BYTES) {
-    return { image: null, error: "Images must be 8 MB or smaller." };
+    return { image: null, error: IMAGE_TOO_BIG };
   }
   const bytes = new Uint8Array(await value.arrayBuffer());
   const detected = detectImage(bytes);

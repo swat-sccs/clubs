@@ -15,7 +15,7 @@ const GENERIC_WORDS = new Set([
   "the",
 ]);
 
-export const MIN_CLUB_NAME_SIMILARITY = 0.34;
+export const MIN_CLUB_NAME_SIMILARITY = 0.45;
 
 export function normalizeClubName(value: string) {
   return value
@@ -117,7 +117,11 @@ export function clubNameSimilarity(left: string, right: string) {
     wordScore,
     containmentScore,
     editSimilarity(canonicalLeft, canonicalRight),
-    diceCoefficient(normalizedLeft, normalizedRight),
+    // Compare only the distinctive words. "Club" and "Swarthmore" are in most
+    // names, so counting their letters makes unrelated clubs look alike.
+    canonicalLeft && canonicalRight
+      ? diceCoefficient(canonicalLeft, canonicalRight)
+      : diceCoefficient(normalizedLeft, normalizedRight),
   );
 }
 

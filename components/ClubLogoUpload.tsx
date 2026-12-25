@@ -7,6 +7,7 @@ import {
   type ClubLogoState,
 } from "@/app/clubs/[slug]/edit/actions";
 import ClubAvatar from "@/components/ClubAvatar";
+import { hasOversizedImage, IMAGE_TOO_BIG } from "@/lib/image-limits";
 import { cn } from "@/lib/utils";
 
 const INITIAL_STATE: ClubLogoState = { error: null, uploaded: false };
@@ -27,6 +28,9 @@ export default function ClubLogoUpload({
   // A failed retry should not make a just-uploaded logo disappear, so keep the
   // last successful upload's flags when the next attempt returns an error.
   const action = async (previous: ClubLogoState, formData: FormData) => {
+    if (hasOversizedImage(formData, "logo")) {
+      return { ...previous, error: IMAGE_TOO_BIG };
+    }
     const next = await updateClubLogo(slug, previous, formData);
     return {
       ...next,

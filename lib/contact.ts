@@ -11,6 +11,16 @@ export function websiteHref(value: string): string {
   return `https://${trimmed}`;
 }
 
+/** Whether the text can work as a link, so "n/a" does not become https://n/a. */
+export function isLikelyWebsite(value: string): boolean {
+  const href = websiteHref(value);
+  return (
+    !/\s/.test(value.trim()) &&
+    URL.canParse(href) &&
+    /[^.]\.[^.]/.test(new URL(href).hostname)
+  );
+}
+
 export function isLikelyEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }

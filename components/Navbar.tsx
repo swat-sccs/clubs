@@ -357,7 +357,7 @@ const Navbar = ({
 
       <FilterSection title="Ordering">
         <Select value={ordering} onValueChange={(value) => onOrderingChange(value as ClubOrdering)}>
-          <SelectTrigger className="h-10 w-full">
+          <SelectTrigger aria-label="Ordering" className="h-10 w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
