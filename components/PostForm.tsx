@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useActionState, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ImagePlus, Save, Send } from "lucide-react";
 import type { PostFormState } from "@/app/my-clubs/[slug]/posts/new/actions";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { hasOversizedImage, IMAGE_TOO_BIG } from "@/lib/image-limits";
-import { submitWithoutReset } from "@/lib/submit-without-reset";
+import { useDraftForm } from "@/lib/use-draft-form";
 
 const INITIAL_STATE: PostFormState = { error: null };
 
@@ -31,7 +31,10 @@ export default function PostForm({
   ) => Promise<PostFormState>;
   post?: EditablePost;
 }) {
-  const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
+  const { state, formAction, submit, pending } = useDraftForm(
+    action,
+    INITIAL_STATE,
+  );
   const [imageTooBig, setImageTooBig] = useState(false);
   const error = imageTooBig ? IMAGE_TOO_BIG : state.error;
   const [fileName, setFileName] = useState<string | null>(null);
@@ -49,7 +52,7 @@ export default function PostForm({
         );
         setImageTooBig(tooBig);
         if (tooBig) event.preventDefault();
-        else submitWithoutReset(event, formAction);
+        else submit(event);
       }}
       className="flex flex-col gap-6"
     >

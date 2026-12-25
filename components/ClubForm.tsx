@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ClubFormState } from "@/app/clubs/new/actions";
 import {
   CLUB_SIZES,
@@ -25,7 +25,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/ui/field";
-import { submitWithoutReset } from "@/lib/submit-without-reset";
+import { useDraftForm } from "@/lib/use-draft-form";
 
 const INITIAL_STATE: ClubFormState = { error: null };
 const SIMILAR_CLUB_DEBOUNCE_MS = 300;
@@ -73,7 +73,10 @@ export default function ClubForm({
   ) => Promise<ClubFormState>;
   club?: Club;
 }) {
-  const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
+  const { state, formAction, submit, pending } = useDraftForm(
+    action,
+    INITIAL_STATE,
+  );
   const [dismissedCheck, setDismissedCheck] = useState<string | null>(null);
   const [name, setName] = useState(club?.name ?? "");
   const [liveSuggestions, setLiveSuggestions] = useState<SimilarClub[]>([]);
@@ -118,7 +121,7 @@ export default function ClubForm({
   return (
     <form
       action={formAction}
-      onSubmit={(event) => submitWithoutReset(event, formAction)}
+      onSubmit={submit}
       className="flex flex-col gap-7"
     >
       <Field className="relative">

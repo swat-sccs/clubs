@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { auth, signIn } from "@/lib/auth";
-import { requireUser } from "@/lib/authorization";
+import { requireUser, signedOutError } from "@/lib/authorization";
 import { parseClubFormData } from "@/lib/club-form";
 import {
   findSimilarClubNames,
@@ -35,6 +35,9 @@ export async function createClubRequest(
   previous: ClubFormState,
   formData: FormData,
 ): Promise<ClubFormState> {
+  const signedOut = await signedOutError();
+  if (signedOut) return signedOut;
+
   const session = await requireUser("/clubs/new");
   const parsed = parseClubFormData(formData);
   if (!parsed.data) return { error: parsed.error };
