@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { PostFormState } from "@/app/my-clubs/[slug]/posts/new/actions";
-import { requireClubEditor } from "@/lib/authorization";
+import { requireClubEditor, signedOutError } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { parseEventFields } from "@/lib/events";
 import {
@@ -32,6 +32,9 @@ export async function updatePost(
   _previous: PostFormState,
   formData: FormData,
 ): Promise<PostFormState> {
+  const signedOut = await signedOutError();
+  if (signedOut) return signedOut;
+
   const club = await prisma.club.findUnique({
     where: { slug },
     select: { id: true, name: true },

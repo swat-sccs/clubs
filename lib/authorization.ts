@@ -14,6 +14,19 @@ export async function requireUser(nextPath: string) {
   return session;
 }
 
+/**
+ * For form actions: sending someone to the sign-in page, as `requireUser`
+ * does, would throw away what they typed.
+ */
+export async function signedOutError() {
+  const session = await auth();
+  if (session?.user?.id) return null;
+  return {
+    error:
+      "You have been signed out, but your text is still here. Sign in again in another tab, then try again.",
+  };
+}
+
 export async function requireAdmin(nextPath = "/admin/requests") {
   const session = await requireUser(nextPath);
   if (session.user.isAdmin) return session;
